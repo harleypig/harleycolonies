@@ -18,4 +18,3 @@ This section will contain documentation about:
 
 Content will be added as mods are researched, tested, and integrated
 into the modpack.
-

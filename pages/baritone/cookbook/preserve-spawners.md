@@ -24,7 +24,7 @@ changes; `buildValidSubstitutes` is shown empty because you'd
 reach for it next if the schematic asks for non-air at a
 spawner (see below).
 
-```
+```text
 #set buildIgnoreBlocks spawner,torch,wall_torch   # default: [] (empty)
 #set buildValidSubstitutes                        # default: {} (empty)
 #set buildIgnoreExisting false                    # default
@@ -65,7 +65,7 @@ broken regardless of this list. Two fixes for that case:
   example, if the schematic has a stone floor covering the
   spawner:
 
-  ```
+  ```text
   #set buildValidSubstitutes stone->spawner   # default: {} (empty)
   ```
 
@@ -102,7 +102,7 @@ often that's what you want, so leaving it on is fine. Clear it
 if you want a future schematic to actually replace torches or
 spawners:
 
-```
+```text
 #set reset buildIgnoreBlocks
 ```
 

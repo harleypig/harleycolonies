@@ -22,7 +22,7 @@ required for the minimal recipe but are shown so you can see
 the complete set of knobs and tune them for your specific
 flatten:
 
-```
+```text
 #set buildInLayers true          # default: false
 #set layerOrder true             # default: false (false = bottom-up, true = top-down)
 #set layerHeight 1               # default
@@ -53,7 +53,7 @@ What each line does:
 per Y-level; for a 30-block-tall hill that's 30 passes and a
 lot of vertical repositioning. Bump it up:
 
-```
+```text
 #set layerHeight 3               # default: 1
 ```
 
@@ -68,7 +68,7 @@ stay on until you turn them off, and they affect normal
 `build <schematic>` runs too (that's what they're designed
 for). If you were only using them for this one clear:
 
-```
+```text
 #set reset buildInLayers
 #set reset layerOrder
 #set reset layerHeight

@@ -9,4 +9,3 @@ title: Resources
     world](https://www.planetminecraft.com/project/minecolonies-schematics-worlds/)
     to help with schematics.
 - See [videos](guides/videos) for a basic tutorial that might be helpful.
-

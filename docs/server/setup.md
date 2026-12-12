@@ -54,6 +54,7 @@ nano .env
 ```
 
 Required configuration:
+
 - `VERSION`: Minecraft version (e.g., `1.21.1`)
 - `NEOFORGE_VERSION`: NeoForge version (if specific version needed)
 - `MEMORY`: JVM memory allocation (start with `2G`, adjust based on testing)
@@ -76,6 +77,7 @@ chown -R $USER:$USER $DATA_DIR
 ```
 
 For production, consider using Linode Block Storage:
+
 - Create block storage volume in Linode dashboard
 - Attach volume to Linode instance
 - Mount volume: `sudo mount /dev/disk/by-id/... /mnt/minecraft-data`
@@ -145,4 +147,3 @@ docker-compose logs -f mc
 - See `deployment.md` for update and maintenance procedures
 - See `security.md` for security configuration
 - See `infrastructure.md` for networking and DNS setup
-

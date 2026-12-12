@@ -15,6 +15,7 @@ guide, which provides a beginner-friendly build order and recommendations.
   * 1 bed
 
 **Possible Parent/Child Configuration:**
+
 * Auto-leveling parent/child relationship
 * Guard Tower bed is not functional, making auto-leveling viable
 * Residence (parent) can have Guard Tower as auto-leveling child
@@ -26,6 +27,7 @@ guide, which provides a beginner-friendly build order and recommendations.
 * Schematic with spaces for tavern and food huts?
 
 **Possible Parent/Child Configuration:**
+
 * Standalone building (no parent/child relationships)
 * Or simple setup with tavern and food huts?
 
@@ -39,6 +41,7 @@ guide, which provides a beginner-friendly build order and recommendations.
     * 1 rack
 
 **Possible Parent/Child Configuration:**
+
 * Simple parent/child OR decoration with locations
 * Builder's Hut has functional racks per level (simple parent/child if
   embedding)
@@ -58,6 +61,7 @@ guide, which provides a beginner-friendly build order and recommendations.
 * Fletcher's Hut (Stringwork)
 
 **Possible Parent/Child Configuration:**
+
 * Residence (parent) with auto-leveling children:
   * Guard Tower (no functional requirements, no unlock requirements)
   * Forester's Hut (no functional requirements, no unlock requirements)
@@ -82,6 +86,7 @@ guide, which provides a beginner-friendly build order and recommendations.
     * 1 furnace
 
 **Possible Parent/Child Configuration:**
+
 * Decoration with locations OR simple parent/child for some relationships
 * Stone Smeltery has functional furnaces per level
 * Mine has functional ladder requirements
@@ -100,6 +105,7 @@ guide, which provides a beginner-friendly build order and recommendations.
 * Courier's Hut (10)
 
 **Possible Parent/Child Configuration:**
+
 * Classic example: Warehouse (parent) with embedded Courier's Hut (child)
 * Warehouse has functional racks - use simple parent/child (level 0 method)
 * Courier's Hut can be embedded in Warehouse as child (common pattern)
@@ -123,6 +129,7 @@ guide, which provides a beginner-friendly build order and recommendations.
   * a furnace
 
 **Possible Parent/Child Configuration:**
+
 * Decoration with locations OR simple parent/child for some relationships
 * Tavern has functional beds and barrels
 * Restaurant and Bakery have functional furnaces
@@ -146,6 +153,7 @@ guide, which provides a beginner-friendly build order and recommendations.
     * 1 bed
 
 **Possible Parent/Child Configuration:**
+
 * Decoration with locations OR simple parent/child for some relationships
 * Hospital has functional beds per level
 * University and Library have functional bookshelves
@@ -165,6 +173,7 @@ guide, which provides a beginner-friendly build order and recommendations.
     * 1 composer barrel
 
 **Possible Parent/Child Configuration:**
+
 * Decoration with locations OR simple parent/child (Farmer/Composter combo)
 * Composter's Hut has functional barrels per level
 * Farmer's Hut has functional field/work block requirements
@@ -185,6 +194,7 @@ guide, which provides a beginner-friendly build order and recommendations.
 * Swineherd's Hut
 
 **Possible Parent/Child Configuration:**
+
 * Decoration with locations OR simple parent/child for some relationships
 * All animal huts have functional work block requirements
 * Residence/Guard Tower: auto-level relationship
@@ -205,6 +215,7 @@ guide, which provides a beginner-friendly build order and recommendations.
 * Sifter's Hut (Sieving) With Fisher?
 
 **Possible Parent/Child Configuration:**
+
 * Decoration with locations OR simple parent/child (Fisher/Sifter combo)
 * Fisher's Hut requires specific water layout (likely decoration placement)
 * Sifter's Hut has functional work block requirements
@@ -225,6 +236,7 @@ guide, which provides a beginner-friendly build order and recommendations.
   * 1 furnace
 
 **Possible Parent/Child Configuration:**
+
 * Decoration with locations OR simple parent/child for some relationships
 * Flowershop has functional compost per level
 * Dyer's Hut has functional furnace
@@ -253,6 +265,7 @@ guide, which provides a beginner-friendly build order and recommendations.
     * work can stand next to flowing water
 
 **Possible Parent/Child Configuration:**
+
 * Decoration with locations OR simple parent/child for some relationships
 * Multiple huts have functional furnaces per level
 * Concrete Mixer requires specific water layout (likely decoration placement)
@@ -276,6 +289,7 @@ guide, which provides a beginner-friendly build order and recommendations.
   * an enclosed 1x1 block, 2 high for worker to hide in
 
 **Possible Parent/Child Configuration:**
+
 * Decoration with locations OR simple parent/child for some relationships
 * Alchemist Laboratory has functional brewing stands and soul sand per level
 * Nether Mine requires nether portal (likely decoration placement)
@@ -295,6 +309,7 @@ guide, which provides a beginner-friendly build order and recommendations.
       numbers for each level
 
 **Possible Parent/Child Configuration:**
+
 * Decoration with locations OR auto-leveling parent/child (if purely
   decorative)
 * Mystical Site and Graveyard are primarily decorative (no functional blocks
@@ -322,6 +337,7 @@ guide, which provides a beginner-friendly build order and recommendations.
     * 1 standing position (glowstone block or block tagged with 'work')
 
 **Possible Parent/Child Configuration:**
+
 * Barracks (parent) with Barracks Towers (children) - EXISTING parent/child
   relationship
 * Barracks Tower beds are functional per level - use simple parent/child
@@ -341,6 +357,7 @@ guide, which provides a beginner-friendly build order and recommendations.
       * 4 bamboo
 
 **Possible Parent/Child Configuration:**
+
 * Decoration with locations OR simple parent/child relationship
 * Plantation has functional crop/block requirements per level
 * Residence/Guard Tower: auto-level relationship
@@ -369,7 +386,8 @@ Minecolonies Wiki.
 * guard tower will go much higher than residence
 
 **Ground Floor:**
-```
+
+```text
 +------------+
 |           S|
 |           t|
@@ -380,7 +398,8 @@ Minecolonies Wiki.
 ```
 
 **Second/Third Floor:**
-```
+
+```text
 +------------+
 |Bed        S|
 |Bed        t|
@@ -391,7 +410,8 @@ Minecolonies Wiki.
 ```
 
 **Basement Floor:**
-```
+
+```text
 +------------+
 |Bed        S|
 |           t|
@@ -424,4 +444,3 @@ Minecolonies Wiki.
   * Are graves considered 'functional' for parent/child relationship?
 
 See [TODO.md](../../TODO.md) for questions and items to investigate.
-

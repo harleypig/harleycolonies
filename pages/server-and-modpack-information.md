@@ -15,4 +15,3 @@ selections.
 - [Cosmetic Mods](server-and-modpack-information/cosmetic-mods) - Visual and aesthetic mods that don't change gameplay
 - [Gameplay Modification Mods](server-and-modpack-information/gameplay-modification-mods) - Mods that alter gameplay mechanics, features, or balance
 - [Client-Side Mods](server-and-modpack-information/client-side-mods) - GUI changes, video display, HUD modifications, and client-only features
-

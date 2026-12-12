@@ -92,7 +92,7 @@ From there, intersections alternate between parks or gardens and guard towers.
 
 ### Visual Example
 
-```
+```text
    |              |              |
 ---P--------------G--------------P---
    |              |              |

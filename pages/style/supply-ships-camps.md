@@ -24,4 +24,3 @@ Supply ships and camps have specific requirements:
 - Include two builder huts and townhall for faster initial setup
 - Consider including one or two residence/guard tower pairs
 - Balance between useful starting resources and game balance
-

@@ -26,7 +26,7 @@ settings that are most relevant here. Only `buildValidSubstitutes`
 changes; the others are shown at default so you know what
 Baritone is doing with unmentioned blocks.
 
-```
+```text
 #set buildValidSubstitutes dirt->grass_block   # default: {} (empty)
 #set buildIgnoreBlocks                         # default: [] (empty)
 #set buildIgnoreExisting false                 # default
@@ -57,7 +57,7 @@ except the one block type you want to preserve.
 **Variants.** To keep other dirt-adjacent blocks too (podzol,
 coarse dirt, dirt paths), extend the substitute list:
 
-```
+```text
 #set buildValidSubstitutes dirt->grass_block,podzol,coarse_dirt,dirt_path   # default: {} (empty)
 ```
 
@@ -69,7 +69,7 @@ will affect subsequent `build <schematic>` runs (any schematic
 calling for dirt will also accept grass at that position — often
 not what you want for a real build). Clear it when you're done:
 
-```
+```text
 #set reset buildValidSubstitutes
 ```
 

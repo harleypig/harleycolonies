@@ -46,4 +46,3 @@ Style packs use a specific folder structure in `*/blueprints/yourstylename/`:
   - `decorations/supplies/` - Supply camps and ships
 
 Each folder can have `icon.png` and `icon_disabled.png` for the build tool interface.
-

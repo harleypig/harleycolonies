@@ -79,7 +79,7 @@ sudo systemctl restart sshd
 
 Edit `/etc/ssh/sshd_config`:
 
-```
+```text
 # Disable root login
 PermitRootLogin no
 
@@ -120,6 +120,7 @@ Manage operators via `ops.json` in data directory:
 ```
 
 Operator levels:
+
 - Level 1: Can use basic commands
 - Level 2: Can use moderation commands
 - Level 3: Can use server management commands
@@ -128,11 +129,13 @@ Operator levels:
 ### Whitelist Management
 
 Enable whitelist in `server.properties`:
-```
+
+```properties
 white-list=true
 ```
 
 Manage whitelist via `whitelist.json`:
+
 ```json
 [
   {
@@ -252,6 +255,7 @@ tail -f $DATA_DIR/logs/latest.log | grep "RCON"
 ### Access Logs
 
 Review SSH access logs:
+
 ```bash
 sudo tail -f /var/log/auth.log
 ```
@@ -259,6 +263,7 @@ sudo tail -f /var/log/auth.log
 ### Intrusion Detection
 
 Consider setting up:
+
 - Fail2ban for SSH protection
 - Log monitoring tools
 - Alert systems for suspicious activity
@@ -315,4 +320,3 @@ If security incident occurs:
 - **Monthly**: Rotate passwords and keys
 - **Quarterly**: Security audit and review
 - **Annually**: Full security assessment
-

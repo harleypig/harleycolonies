@@ -20,7 +20,7 @@ and inventory interaction to look as human as they can — no
 instant-snap rotations, no parkour micro-decisions, no inhuman
 inventory shuffling.
 
-```
+```text
 #set antiCheatCompatibility true         # default
 #set freeLook false                      # default: true
 #set blockFreeLook false                 # default
@@ -68,7 +68,7 @@ hogging your client or flooding the server with packets while
 you do something else on the side. This profile is essentially
 "defaults, but turn off the anticheat-evasion overhead."
 
-```
+```text
 #set antiCheatCompatibility false        # default: true
 #set freeLook true                       # default
 #set smoothLook false                    # default
@@ -117,7 +117,7 @@ or fan noise, and you want Baritone to path, mine, and build
 as fast as the engine allows. Every setting here trades CPU or
 RAM for speed, completeness, or both.
 
-```
+```text
 #set antiCheatCompatibility false        # default: true
 #set freeLook true                       # default
 #set blockFreeLook false                 # default

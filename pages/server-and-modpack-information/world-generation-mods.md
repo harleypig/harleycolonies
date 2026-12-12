@@ -21,4 +21,3 @@ documented in other sections (e.g., Gameplay Modification Mods).
 
 Content will be added as mods are researched, tested, and integrated
 into the modpack.
-

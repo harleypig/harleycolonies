@@ -72,4 +72,3 @@ Other hybrid server options exist but were not chosen:
 The server configuration can be adjusted in the `.env` file. The default
 settings use Arclight with NeoForge support. See `server/env.template` for
 documentation of all available configuration options.
-
