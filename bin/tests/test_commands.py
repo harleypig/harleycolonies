@@ -274,13 +274,16 @@ def test_mod_update_curseforge_id(temp_repo):
     assert mod["curseforge_id"] == 12345
 
 
-def test_mod_remove_from_modpack(temp_repo, sample_modpack_dir):
+def test_mod_remove_from_modpack(temp_repo, sample_modpack_dir, monkeypatch):
     """Test mod remove from modpack."""
-    import mpmanager.commands as cmd_module
-    cmd_module.packwiz.get_modpack_path = lambda d: temp_repo / d
-    cmd_module.packwiz.find_mod_file = lambda d, s: "test-mod.pw.toml"
-    cmd_module.packwiz.remove_mod = MagicMock(return_value=MagicMock(returncode=0))
-    
+    # monkeypatch, not plain assignment: these stubs replace attributes on the
+    # real packwiz module and must be undone when the test ends.
+    monkeypatch.setattr(packwiz, "get_modpack_path", lambda d: temp_repo / d)
+    monkeypatch.setattr(packwiz, "find_mod_file", lambda d, s: "test-mod.pw.toml")
+    monkeypatch.setattr(
+        packwiz, "remove_mod", MagicMock(return_value=MagicMock(returncode=0))
+    )
+
     commands.add_mod("test-mod")
     data.add_to_modpack("test-mod", "test-modpack-1.20.1", "installed_in")
     result = commands.mod_remove("test-mod", from_modpack="test-modpack-1.20.1")
