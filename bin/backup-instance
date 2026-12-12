@@ -7,6 +7,13 @@
 # pack, and Distant Horizons / JourneyMap map tiles and baritone .bcr
 # caches all rebuild themselves. The result is a few MB, not gigabytes.
 #
+# Because the jars are left out, the archive carries a mod manifest
+# (mods-manifest.tsv) saying which mods to reinstall. It is read from
+# the instance itself, never from any one pack, so the script works on
+# any instance: a bundled packwiz pack first, then a Modrinth
+# modrinth.index.json, then Prism Launcher's mods/.index metadata, and
+# failing those the jars present in mods/.
+#
 # The copy is file-level on purpose. JourneyMap exposes no API for its
 # settings, and the waypoint-manager mod's /wm export is not finished,
 # so the on-disk files are the source of truth for both.
@@ -22,6 +29,10 @@ set -euo pipefail
 
 readonly backup_files=(options.txt servers.dat baritone/settings.txt)
 readonly backup_dirs=(journeymap/config blueprints jm_waypoint_manager)
+
+# The mod manifest's name inside the archive, at its root.
+readonly mod_manifest_name=mods-manifest.tsv
+readonly next_source="trying the next mod list source"
 
 #-----------------------------------------------------------------------
 # Resolve the default destination relative to this script: it lives in
@@ -41,6 +52,12 @@ die() {
 
 #-----------------------------------------------------------------------
 
+warn() {
+  printf 'warning: %s\n' "$*" >&2
+}
+
+#-----------------------------------------------------------------------
+
 usage() {
   cat <<EOF
 Usage: ${0##*/} [options] <instance-path>
@@ -48,6 +65,20 @@ Usage: ${0##*/} [options] <instance-path>
 Archive the irreplaceable files from a Minecraft instance into a
 timestamped .tar.gz: waypoints, JourneyMap settings, blueprints,
 options.txt, baritone settings, and servers.dat.
+
+Mod jars are not archived. Instead the archive carries
+$mod_manifest_name, a tab-separated list of the mods to reinstall,
+read from the instance's own mod list. Sources, first found wins:
+
+  1. a packwiz pack bundled in the instance (pack.toml)
+  2. a Modrinth modpack index (modrinth.index.json)
+  3. Prism Launcher mod metadata (mods/.index/*.pw.toml)
+  4. the jars in mods/ (names guessed from filenames; not a recipe)
+
+Mods in the list but not installed, or installed but not in the list,
+are flagged as drift. Drift never fails the backup. JSON is read with
+jq where it is installed; without it, source 2 is skipped and a Prism
+or MultiMC instance's Minecraft version and loader are left blank.
 
 Options:
   -d, --dest DIR   Destination directory for the archive.
@@ -84,6 +115,416 @@ build_manifest() {
       find journeymap/data -type d -name waypoints -print0
     fi
   )
+}
+
+#-----------------------------------------------------------------------
+# Flatten a TOML file to "section.key<TAB>value" lines, with a bare
+# "[[name]]" line at the start of each array-of-tables entry.
+#
+# This reads only the subset packwiz and Prism write: one key per line,
+# basic or literal strings, numbers and booleans. Arrays and inline
+# tables come through as raw text, multi-line values are dropped, and a
+# string's escapes other than \" and \\ are left as written. It exists
+# so the script needs no TOML tool; it is not a general TOML parser.
+
+toml_flat() {
+  awk '
+    function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+
+    function value(s,    out, i, c, q) {
+      s = trim(s)
+      q = substr(s, 1, 1)
+
+      if (q == "\"" || q == "\047") {
+        out = ""
+
+        for (i = 2; i <= length(s); i++) {
+          c = substr(s, i, 1)
+
+          if (q == "\"" && c == "\\") {
+            i++
+            out = out substr(s, i, 1)
+          } else if (c == q) {
+            break
+          } else {
+            out = out c
+          }
+        }
+
+        s = out
+      } else {
+        sub(/[ \t]*#.*$/, "", s)
+      }
+
+      gsub(/[\t\r\n]/, " ", s)
+      return s
+    }
+
+    /^[ \t]*\[\[/ {
+      section = trim($0)
+      gsub(/^\[\[|\]\].*$/, "", section)
+      section = trim(section)
+      print "[[" section "]]"
+      next
+    }
+
+    /^[ \t]*\[/ {
+      section = trim($0)
+      gsub(/^\[|\].*$/, "", section)
+      section = trim(section)
+      next
+    }
+
+    /^[ \t]*[A-Za-z0-9_"-][^=]*=/ {
+      eq = index($0, "=")
+      key = trim(substr($0, 1, eq - 1))
+      gsub(/"/, "", key)
+      prefix = section == "" ? "" : section "."
+      print prefix key "\t" value(substr($0, eq + 1))
+    }
+  ' "$1"
+}
+
+#-----------------------------------------------------------------------
+# Print one value from toml_flat output ("" when absent).
+
+toml_get() {
+  toml_flat "$1" | awk -F'\t' -v k="$2" '$1 == k { print $2; exit }'
+}
+
+#-----------------------------------------------------------------------
+# Drop a leading "./" and any "/./" so list paths compare equal to
+# paths found on disk.
+
+norm_path() {
+  local p=$1
+
+  while [[ $p == ./* ]]; do p=${p#./}; done
+
+  printf '%s' "${p//\/.\//\/}"
+}
+
+#-----------------------------------------------------------------------
+# Best-effort "name<TAB>version" from a jar filename: the name runs up to
+# the first separator followed by a digit (or v and a digit). Names that
+# start with a digit get no version split.
+
+guess_name_version() {
+  local stem=${1##*/}
+
+  stem=${stem%.disabled}
+  stem=${stem%.jar}
+
+  if [[ $stem =~ ^([^0-9]*[^0-9_+-])[-_+]v?([0-9].*)$ ]]; then
+    printf '%s\t%s' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
+
+  else
+    printf '%s\t' "$stem"
+  fi
+}
+
+#-----------------------------------------------------------------------
+# Emit one list row for a packwiz-format metadata file:
+#   file name version side source project_id file_id url hash_format hash
+# $1 is the metafile relative to the instance; $2 is the directory its
+# "filename" is relative to (the metafile's own directory for packwiz,
+# mods/ for Prism, which keeps its metafiles in mods/.index).
+
+pw_row() {
+  local meta=$1 dir=$2 key value
+  local source=url project="" file_id=""
+  local -A t=()
+
+  # Keys are stored with . and - turned to _, so each subscript reads as
+  # a plain word (shfmt parses update.modrinth as a float otherwise).
+  while IFS=$'\t' read -r key value; do
+    t[${key//[.-]/_}]=$value
+  done < <(toml_flat "$instance/$meta")
+
+  if [[ ${t[update_modrinth_mod_id]:-} ]]; then
+    source=modrinth
+    project=${t[update_modrinth_mod_id]}
+    file_id=${t[update_modrinth_version]:-}
+
+  elif [[ ${t[update_curseforge_project_id]:-} ]]; then
+    source=curseforge
+    project=${t[update_curseforge_project_id]}
+    file_id=${t[update_curseforge_file_id]:-}
+  fi
+
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+    "$(norm_path "$dir/${t[filename]:-}")" "${t[name]:-}" \
+    "${t[x_prismlauncher_version_number]:-}" "${t[side]:-}" \
+    "$source" "$project" "$file_id" "${t[download_url]:-}" \
+    "${t[download_hash_format]:-}" "${t[download_hash]:-}"
+}
+
+#-----------------------------------------------------------------------
+# Read the Minecraft version and loader from a MultiMC/Prism
+# mmc-pack.json beside the game directory, when there is one. Prism
+# keeps the game in <instance>/minecraft or <instance>/.minecraft.
+
+read_mmc_pack() {
+  local pack
+
+  pack="$(dirname "$instance_abs")/mmc-pack.json"
+
+  [[ -f $pack ]] || return 0
+
+  if ! command -v jq > /dev/null; then
+    warn "found $pack but jq is not installed;" \
+      "Minecraft version and loader left blank"
+    return 0
+  fi
+
+  list_versions_from="mmc-pack.json"
+
+  mc_version=$(jq -r '
+    [.components[]?
+      | select(.uid == "net.minecraft")
+      | .version // .cachedVersion]
+    | first // ""' "$pack")
+
+  # Every component but Minecraft and LWJGL is a loader (or its API).
+  loader=$(jq -r '
+    [.components[]?
+      | select(.uid != "net.minecraft")
+      | select(.uid | startswith("org.lwjgl") | not)
+      | "\(.cachedName // .uid) \(.version // .cachedVersion // "")"]
+    | join(", ")' "$pack")
+}
+
+#-----------------------------------------------------------------------
+# Discovery case 1: a packwiz pack bundled in the instance.
+
+list_from_packwiz() {
+  local pack="$instance/pack.toml" index index_dir meta
+
+  [[ -f $pack ]] || return 1
+
+  index=$(toml_get "$pack" index.file)
+
+  if [[ -z $index || ! -f $instance/$index ]]; then
+    warn "pack.toml names index '${index:-<none>}', which is not in" \
+      "the instance; $next_source"
+    return 1
+  fi
+
+  list_case="packwiz"
+  list_file="pack.toml -> $(norm_path "$index")"
+  list_versions_from="pack.toml"
+  mc_version=$(toml_get "$pack" versions.minecraft)
+
+  loader=$(toml_flat "$pack" | awk -F'\t' '
+    $1 ~ /^versions\./ && $1 != "versions.minecraft" {
+      sub(/^versions\./, "", $1)
+      printf "%s%s %s", sep, $1, $2
+      sep = ", "
+    }')
+
+  index_dir=$(dirname "$index")
+
+  while IFS= read -r meta; do
+    meta=$(norm_path "$index_dir/$meta")
+    pw_row "$meta" "$(dirname "$meta")"
+  done < <(toml_flat "$instance/$index" | awk -F'\t' '
+    function flush() { if (f != "" && m == "true") print f; f = ""; m = "" }
+    $0 == "[[files]]"   { flush(); next }
+    $1 == "files.file"     { f = $2 }
+    $1 == "files.metafile" { m = $2 }
+    END { flush() }')
+}
+
+#-----------------------------------------------------------------------
+# Discovery case 2: a Modrinth modpack index (the modrinth.index.json at
+# the root of an .mrpack) left in the instance.
+
+list_from_modrinth() {
+  local index="$instance/modrinth.index.json" path side url sha1
+
+  [[ -f $index ]] || return 1
+
+  if ! command -v jq > /dev/null; then
+    warn "found modrinth.index.json but jq is not installed to read" \
+      "it; $next_source"
+    return 1
+  fi
+
+  if ! jq -e '.formatVersion == 1 and (.files | type) == "array"' \
+    "$index" > /dev/null 2>&1; then
+    warn "modrinth.index.json is not a format-1 Modrinth index;" \
+      "$next_source"
+    return 1
+  fi
+
+  list_case="modrinth"
+  list_file="modrinth.index.json"
+  list_versions_from="modrinth.index.json"
+  mc_version=$(jq -r '.dependencies.minecraft // ""' "$index")
+
+  loader=$(jq -r '
+    .dependencies // {} | to_entries
+    | map(select(.key != "minecraft") | "\(.key) \(.value)")
+    | join(", ")' "$index")
+
+  while IFS=$'\t' read -r path side url sha1; do
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+      "$(norm_path "$path")" "$(guess_name_version "$path")" "$side" \
+      url "" "" "$url" sha1 "$sha1"
+  done < <(jq -r '
+    .files[]
+    | [ .path,
+        (.env // {} | if .client == "unsupported" then "server"
+                      elif .server == "unsupported" then "client"
+                      else "both" end),
+        (.downloads[0] // ""),
+        (.hashes.sha1 // "") ]
+    | @tsv' "$index")
+}
+
+#-----------------------------------------------------------------------
+# Discovery case 3: Prism Launcher's per-mod metadata, written when mods
+# are installed through its downloader. A MultiMC instance has no such
+# files and falls through to case 4.
+
+list_from_prism() {
+  local meta
+  local -a metas
+
+  shopt -s nullglob
+  metas=("$instance"/mods/.index/*.pw.toml)
+  shopt -u nullglob
+
+  (( ${#metas[@]} )) || return 1
+
+  list_case="prism"
+  list_file="mods/.index/*.pw.toml"
+  read_mmc_pack
+
+  for meta in "${metas[@]}"; do
+    pw_row "mods/.index/${meta##*/}" mods
+  done
+}
+
+#-----------------------------------------------------------------------
+# Discovery case 4: no machine-readable list, so record the jars present.
+
+list_from_jars() {
+  local jar
+
+  list_case="jars"
+  list_file="mods/ (filenames)"
+  read_mmc_pack
+
+  while IFS= read -r jar; do
+    printf '%s\t%s\t\t\t\t\t\tsha1\t%s\n' "$jar" \
+      "$(guess_name_version "$jar")" \
+      "$(sha1sum < "$instance/$jar" | cut -d' ' -f1)"
+  done < "$work/installed"
+}
+
+#-----------------------------------------------------------------------
+# Write the mod manifest to $mod_manifest: discover the instance's mod
+# list, mark each row against what is installed, and append the jars in
+# mods/ the list does not name. Sets drift_extra/drift_missing and
+# mod_count for the summary.
+
+write_mod_manifest() {
+  local status file rest written off=.disabled
+  local -A installed=()
+
+  if [[ -d $instance/mods ]]; then
+    (cd "$instance" && find mods -maxdepth 1 -type f \
+      \( -name '*.jar' -o -name '*.jar.disabled' \) | LC_ALL=C sort) \
+      > "$work/installed"
+  else
+    : > "$work/installed"
+  fi
+
+  while IFS= read -r file; do installed[$file]=1; done < "$work/installed"
+
+  list_case="" list_file="" list_versions_from="" mc_version="" loader=""
+
+  list_from_packwiz > "$work/list" \
+    || list_from_modrinth > "$work/list" \
+    || list_from_prism > "$work/list" \
+    || list_from_jars > "$work/list"
+
+  drift_extra=0 drift_missing=0
+
+  {
+    while IFS=$'\t' read -r file rest; do
+      if [[ $list_case == jars ]]; then
+        status=found
+
+      elif [[ ${installed[$file]:-} ]]; then
+        status=listed
+        unset 'installed[$file]'
+
+      elif [[ ${installed[$file$off]:-} ]]; then
+        status=disabled
+        unset 'installed[$file$off]'
+
+      # Lists also name resource packs, shaders and the like outside
+      # mods/; those are checked on disk rather than against the scan.
+      elif [[ -f $instance/$file ]]; then
+        status=listed
+
+      else
+        status=missing
+        drift_missing=$((drift_missing + 1))
+      fi
+
+      printf '%s\t%s\t%s\n' "$status" "$file" "$rest"
+    done < "$work/list"
+
+    if [[ $list_case != jars ]]; then
+      while IFS= read -r file; do
+        [[ ${installed[$file]:-} ]] || continue
+
+        printf 'extra\t%s\t%s\t\t\t\t\t\tsha1\t%s\n' "$file" \
+          "$(guess_name_version "$file")" \
+          "$(sha1sum < "$instance/$file" | cut -d' ' -f1)"
+
+        drift_extra=$((drift_extra + 1))
+      done < "$work/installed"
+    fi
+  } > "$work/rows"
+
+  mod_count=$(wc -l < "$work/rows")
+  written=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+
+  {
+    printf '# %s — mods to reinstall, written by %s\n' \
+      "$mod_manifest_name" "${0##*/}"
+    printf '# written: %s\n' "$written"
+    printf '# instance: %s\n' "$instance_abs"
+    printf '# source: %s (%s)\n' "$list_case" "$list_file"
+    printf '# minecraft: %s\n' "${mc_version:-unknown}"
+    printf '# loader: %s\n' "${loader:-unknown}"
+    printf '# minecraft/loader from: %s\n' "${list_versions_from:-none}"
+
+    if [[ $list_case == jars ]]; then
+      printf '%s\n' \
+        '# NOTE: no machine-readable mod list was found. These rows' \
+        '# are the jars present in mods/; names and versions are' \
+        '# guessed from the filenames. This is a record of what was' \
+        '# installed, not a reinstall recipe.'
+    else
+      printf '# drift: %d installed but not in the list,' "$drift_extra"
+      printf ' %d in the list but not installed\n' "$drift_missing"
+    fi
+
+    printf '%s\n' \
+      '# status: listed | disabled | missing (in list, not installed)' \
+      '#   | extra (installed, not in list) | found (source jars only)'
+
+    printf '%s\t' status file name version side source project_id \
+      file_id url hash_format
+    printf 'hash\n'
+
+    cat "$work/rows"
+  } > "$mod_manifest"
 }
 
 #-----------------------------------------------------------------------
@@ -127,14 +568,18 @@ instance=$1
 
 [[ -d $instance ]] || die "instance path is not a directory: $instance"
 
+instance_abs=$(cd "$instance" && pwd)
 dest=${dest_arg:-${MC_BACKUP_DIR:-$default_dest}}
 
 #-----------------------------------------------------------------------
 # Build the manifest once; reuse it for the count, the dry-run listing,
 # and the archive itself.
 
-manifest=$(mktemp)
-trap 'rm -f "$manifest"' EXIT
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+manifest="$work/files"
+mod_manifest="$work/$mod_manifest_name"
 
 build_manifest "$instance" > "$manifest"
 
@@ -144,9 +589,25 @@ count=$(tr -cd '\0' < "$manifest" | wc -c)
 
 #-----------------------------------------------------------------------
 
+write_mod_manifest
+
+if [[ $list_case == jars ]] && (( mod_count )); then
+  warn "no mod list found in the instance; $mod_manifest_name" \
+    "records the jars in mods/ and is not a reinstall recipe"
+
+elif (( drift_extra || drift_missing )); then
+  warn "mod drift against $list_file: $drift_extra installed but not" \
+    "in the list, $drift_missing in the list but not installed" \
+    "(see $mod_manifest_name)"
+fi
+
+#-----------------------------------------------------------------------
+
 if (( dry_run )); then
   printf 'Would back up %d item(s) from %s:\n\n' "$count" "$instance"
   tr '\0' '\n' < "$manifest" | sed 's/^/  /'
+  printf '\nWould include %s: %d mod(s) from %s (%s)\n' \
+    "$mod_manifest_name" "$mod_count" "$list_case" "$list_file"
   exit 0
 fi
 
@@ -159,8 +620,11 @@ stamp=$(date +%Y%m%d-%H%M%S)
 archive="$dest/${name// /-}-$stamp.tar.gz"
 
 tar --null --create --gzip --file "$archive" \
-  --directory "$instance" --files-from "$manifest"
+  --directory "$instance" --files-from "$manifest" \
+  --directory "$work" "$mod_manifest_name"
 
 size=$(du -h "$archive" | cut -f1)
 
 printf 'Backed up %d item(s) (%s) -> %s\n' "$count" "$size" "$archive"
+printf 'Mod manifest: %s inside the archive (%d mod(s), source: %s)\n' \
+  "$mod_manifest_name" "$mod_count" "$list_case"

@@ -243,6 +243,32 @@ bin/backup-instance [--dest DIR] [--dry-run] <instance-path>
 Destination precedence: `--dest` > `$MC_BACKUP_DIR` >
 `~/projects/minecraft/backups`.
 
+Mod jars are not archived. Instead the archive carries `mods-manifest.tsv`,
+a tab-separated list of the mods to reinstall, read from the instance's own
+mod list — never from this repo's packs, so it works on any instance. The
+first source found wins:
+
+1. a packwiz pack bundled in the instance (`pack.toml`)
+2. a Modrinth modpack index (`modrinth.index.json`)
+3. Prism Launcher's per-mod metadata (`mods/.index/*.pw.toml`)
+4. the jars in `mods/` — names and versions guessed from filenames, so the
+   manifest says it is a record of what was installed, not a reinstall
+   recipe
+
+Each row carries the mod's name, version where the list states it, file,
+side, and source identifier (Modrinth project and version IDs, CurseForge
+project and file IDs, download URL, hash). The header records the source,
+the Minecraft version and loader where known, and when it was written.
+
+Drift is flagged both ways — `missing` (in the list, not installed) and
+`extra` (installed, not in the list) — in the manifest and as a `warning:`
+line. Drift never fails the backup. `jq` is optional: without it a Modrinth
+index is skipped and a Prism or MultiMC instance's Minecraft version and
+loader are left blank.
+
+Read the manifest with `column -t -s$'\t'`, or extract it straight from an
+archive with `tar -xzOf <archive> mods-manifest.tsv`.
+
 **Note:** `journeymap/` is gitignored and must not be committed — it holds
 user-specific world data.
 
