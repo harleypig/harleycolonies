@@ -152,6 +152,12 @@ def main():
         help="Generate pages/mods.md index page with all mods grouped by category",
     )
 
+    # wiki client-side
+    wiki_subparsers.add_parser(
+        "client-side",
+        help="Generate pages/client-side-mods.md from client-side-only/tracking-pack (writes only that page)",
+    )
+
     args = parser.parse_args()
 
     if not args.command:
@@ -268,6 +274,8 @@ def main():
                     mod_slug=args.mod,
                     index=args.index,
                 )
+            elif args.wiki_command == "client-side":
+                return commands.wiki_client_side()
             else:
                 wiki_parser.print_help()
                 return 1

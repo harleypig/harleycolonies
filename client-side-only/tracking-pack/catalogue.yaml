@@ -1,0 +1,108 @@
+# Hand-kept half of the client-side-only catalogue. packwiz keeps the
+# *.pw.toml files; this file says how they are grouped on the wiki page and
+# lists what packwiz could not resolve. See README.md.
+#
+# An entry is the .pw.toml file name without the extension, looked up in its
+# section's folder, or a mapping {id: <name>, note: <markdown>}.
+
+title: Client-Side-Only Mods
+
+sections:
+  - heading: Resource Packs
+    folder: resourcepacks
+    groups:
+      - entries:
+          - better-lanterns
+          - clean-water
+          - fast-better-grass
+          - fresh-animations
+          - id: fresh-animations-extensions
+            note: load **above** Fresh Animations
+          - fresh-animations-objects
+          - id: inconsolata
+            note: listed by hand as "HD Font - Inconsolata"
+          - better-leaves
+
+  - heading: Mods
+    folder: mods
+    groups:
+      - heading: JourneyMap
+        entries:
+          - journeymap
+          - journeymap-integration
+          - compass-to-map
+          - id: journeymap-extra-infoslots
+            note: unverified
+      - heading: Just Enough Items (JEI)
+        entries:
+          - jei-enhancements
+          - jei-integration-reborn
+          - jer-integration
+          - jea
+          - just-enough-beacons-reforged
+          - justenoughbreeding
+          - just-enough-crafting-tree-ject
+          - just-enough-effect-descriptions-jeed
+          - just-enough-markers
+          - just-enough-resources-jer
+          - smithing-template-viewer
+      - heading: Tooltips
+        entries:
+          - durability-tooltip
+          - enchantment-descriptions
+          - held-item-tooltips
+          - mod-name-tooltip
+      - heading: Other
+        entries:
+          - autotorch
+          - catalogue
+          - compact-help-command
+          - ding
+          - distant-horizons
+          - spolii-inventory-sorter
+          - just-zoom
+          - forgematica
+          - soundsbegone
+
+# Names from the hand-kept list that packwiz could not match to exactly one
+# project for this pack's Minecraft version and loader. Never guessed: each
+# stays here, with why, until someone picks the project by hand.
+unresolved:
+  - name: Clear Glass with Connected Textures!
+    group: Resource Packs
+    reason: >-
+      no project by this name; Modrinth has three packs titled "Clear Glass"
+      and one "Clear Glass Connected"
+  - name: Lower Shield - Enhanced Combat Visibility
+    group: Resource Packs
+    reason: >-
+      no project by this name; Modrinth has "Lower Shield", "Undopia Lower
+      Shield" and "smaller and lower shield"
+  - name: Low On Fire
+    group: Resource Packs
+    reason: >-
+      ambiguous; Modrinth has "Low On Fire", "Low on Fire", "LOW ON FIRE" and
+      "The Low On Fire"
+  - name: Xray Ultimate
+    group: Resource Packs
+    reason: >-
+      no project by this name for 1.21.1; Modrinth's nearest is "Fake Xray
+      Ultimate"
+  - name: Durability Viewer
+    group: Tooltips
+    reason: >-
+      ambiguous; Modrinth has "Durability Viewer Updated" and "Durability
+      Viewer Continuation", CurseForge has "Durability Viewer[Forge/NeoForge]"
+  - name: Food Effect Tooltips (Forge)
+    group: Tooltips
+    reason: >-
+      ambiguous; Modrinth has "Food Effect Tooltips (Forge)" and "Food Effect
+      Tooltips [Fabric / NeoForge]"
+  - name: Better Ping Display
+    group: Other
+    reason: >-
+      ambiguous; Modrinth has "better ping display", "Better Ping Display
+      [Fabric]" and "Better Ping Display [Forge/NeoForge]"
+  - name: Automatic ToolSwap
+    group: Other
+    reason: no project found on Modrinth or CurseForge for 1.21.1 NeoForge

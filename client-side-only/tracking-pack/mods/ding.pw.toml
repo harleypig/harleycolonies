@@ -1,0 +1,22 @@
+name = "Ding (Forge)"
+filename = "Ding-1.21-NeoForge-1.5.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "67be6a0f10b3fcd98ead58770e00636eb677389a"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 5478493
+project-id = 231275
+
+[metadata]
+[metadata.curseforge]
+website = "https://www.curseforge.com/minecraft/mc-mods/ding"
+issues = "https://github.com/iChun/Ding/issues"
+source = "https://github.com/iChun/Ding"
+categories = ["map-information"]
+added = 2026-12-12T13:33:24.11912878-07:00
+last-updated = 2024-06-27T03:44:06.77Z

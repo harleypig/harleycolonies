@@ -1,0 +1,13 @@
+name = "Inconsolata"
+filename = "Inconsolata+120.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/LoL3xfY8/versions/DUIV5fBh/Inconsolata%2B120.zip"
+hash-format = "sha512"
+hash = "819e7d238fe5c12a31f9d273a3eba21afad616eb6caaa001c5ee9d99ef51e96cb2cb94f529eeca3b9b27fbd4c22eec4c2fd8281a3e3674e6cec851020f57ea31"
+
+[update]
+[update.modrinth]
+mod-id = "LoL3xfY8"
+version = "DUIV5fBh"

@@ -20,7 +20,15 @@ tmpconfig/**
 
 # Client-side-only assets: Minecraft instances, loose mods, resource packs.
 # A sibling clone accumulated 2.3 GB here one `git add -A` away from a commit.
-client-side-only/
+client-side-only/*
+# ...except the tracking pack's text files (#9). Binaries stay ignored.
+!client-side-only/tracking-pack/
+client-side-only/tracking-pack/**
+!client-side-only/tracking-pack/**/
+!client-side-only/tracking-pack/**/*.toml
+!client-side-only/tracking-pack/*.md
+!client-side-only/tracking-pack/*.yaml
+!client-side-only/tracking-pack/.packwizignore
 
 # Baritone caches — regenerable chunk/region data
 *.bcr

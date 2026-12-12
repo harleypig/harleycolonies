@@ -293,3 +293,167 @@ def generate_mods_index():
 
     return index_path
 
+
+
+# ---------------------------------------------------------------------------
+# Client-side-only catalogue (#9)
+#
+# The page is generated from a packwiz pack that is only a tracking store:
+# packwiz keeps the *.pw.toml files, and catalogue.yaml plus header.md and
+# footer.md beside them are kept by hand.
+
+CLIENT_SIDE_UNGROUPED = "Not yet grouped"
+
+
+def get_client_side_pack_dir():
+    """Get path to the client-side-only tracking pack."""
+    return get_repo_root() / "client-side-only" / "tracking-pack"
+
+
+def get_client_side_page_path():
+    """Get path to the generated client-side-only catalogue page."""
+    return get_repo_root() / "pages" / "client-side-mods.md"
+
+
+def _project_url(meta):
+    """Best link for a .pw.toml: its recorded website, else one derived from
+    the update source. None when the file carries neither."""
+    for source in (meta.get("metadata") or {}).values():
+        if isinstance(source, dict) and source.get("website"):
+            return source["website"]
+
+    update = meta.get("update") or {}
+
+    modrinth = update.get("modrinth") or {}
+    if modrinth.get("mod-id"):
+        return f"https://modrinth.com/project/{modrinth['mod-id']}"
+
+    curseforge = update.get("curseforge") or {}
+    if curseforge.get("project-id"):
+        return f"https://www.curseforge.com/projects/{curseforge['project-id']}"
+
+    return None
+
+
+def load_tracked_entries(pack_dir):
+    """Read every *.pw.toml under pack_dir.
+
+    Returns {folder: {id: {"name", "url"}}}, where folder is the file's
+    directory relative to the pack and id its file name less ".pw.toml".
+    Raises ValueError for a file packwiz could not have written (no name).
+    """
+    import tomllib
+
+    entries = {}
+    for path in sorted(Path(pack_dir).rglob("*.pw.toml")):
+        with open(path, "rb") as f:
+            meta = tomllib.load(f)
+
+        name = meta.get("name")
+        if not name:
+            raise ValueError(f"{path}: no 'name' field")
+
+        folder = path.parent.relative_to(pack_dir).as_posix()
+        entry_id = path.name[: -len(".pw.toml")]
+        entries.setdefault(folder, {})[entry_id] = {
+            "name": name,
+            "url": _project_url(meta),
+        }
+
+    return entries
+
+
+def build_client_side_catalogue(pack_dir):
+    """Combine the tracked entries with catalogue.yaml into render context.
+
+    Every tracked entry appears exactly once: in the group catalogue.yaml
+    puts it in, or else under a trailing "Not yet grouped" section. Raises
+    ValueError when catalogue.yaml names an entry that is not tracked, or
+    names one twice.
+    """
+    import yaml
+
+    pack_dir = Path(pack_dir)
+    catalogue_file = pack_dir / "catalogue.yaml"
+    if not catalogue_file.exists():
+        raise ValueError(f"{catalogue_file} not found")
+
+    with open(catalogue_file) as f:
+        catalogue = yaml.safe_load(f) or {}
+
+    tracked = load_tracked_entries(pack_dir)
+    placed = set()
+    sections = []
+
+    for section in catalogue.get("sections") or []:
+        folder = section.get("folder", "")
+        groups = []
+        for group in section.get("groups") or []:
+            items = []
+            for entry in group.get("entries") or []:
+                if isinstance(entry, dict):
+                    entry_id, note = entry.get("id"), entry.get("note")
+                else:
+                    entry_id, note = entry, None
+
+                if entry_id not in tracked.get(folder, {}):
+                    raise ValueError(
+                        f"catalogue.yaml: '{entry_id}' is not a tracked entry "
+                        f"in {folder or 'the pack root'}/"
+                    )
+                if (folder, entry_id) in placed:
+                    raise ValueError(f"catalogue.yaml: '{entry_id}' is listed twice")
+
+                placed.add((folder, entry_id))
+                items.append({**tracked[folder][entry_id], "note": note})
+
+            groups.append({"heading": group.get("heading"), "items": items})
+
+        sections.append({"heading": section.get("heading", folder), "groups": groups})
+
+    leftovers = [
+        {**data, "note": None}
+        for folder, folder_entries in sorted(tracked.items())
+        for entry_id, data in sorted(folder_entries.items())
+        if (folder, entry_id) not in placed
+    ]
+    if leftovers:
+        leftovers.sort(key=lambda item: item["name"].lower())
+        sections.append(
+            {"heading": CLIENT_SIDE_UNGROUPED, "groups": [{"heading": None, "items": leftovers}]}
+        )
+
+    def read_optional(name):
+        path = pack_dir / name
+        return path.read_text().strip() if path.exists() else ""
+
+    return {
+        "title": catalogue.get("title", "Client-Side-Only Mods"),
+        "header": read_optional("header.md"),
+        "footer": read_optional("footer.md"),
+        "sections": sections,
+        "unresolved": catalogue.get("unresolved") or [],
+    }
+
+
+def generate_client_side_page():
+    """Generate pages/client-side-mods.md from the tracking pack.
+
+    Writes that one file and touches nothing else. Returns its path.
+    """
+    context = build_client_side_catalogue(get_client_side_pack_dir())
+
+    script_dir = Path(__file__).parent.parent
+    env = Environment(
+        loader=FileSystemLoader(str(script_dir / "resources")),
+        trim_blocks=True,
+        lstrip_blocks=True,
+        keep_trailing_newline=True,
+    )
+    content = env.get_template("client-side-mods-template.j2").render(**context)
+
+    page_path = get_client_side_page_path()
+    page_path.parent.mkdir(parents=True, exist_ok=True)
+    page_path.write_text(content)
+
+    return page_path

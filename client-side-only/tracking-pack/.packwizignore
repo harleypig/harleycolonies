@@ -1,0 +1,6 @@
+# The hand-kept catalogue sources are not pack content.
+.packwizignore
+README.md
+catalogue.yaml
+header.md
+footer.md

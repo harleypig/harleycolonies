@@ -1,0 +1,22 @@
+name = "Mod Name Tooltip"
+filename = "modnametooltip-1.21.1-neoforge-2.3.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9d9897541c798d379d2b586f28a4b414dab224c7"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 6593948
+project-id = 238747
+
+[metadata]
+[metadata.curseforge]
+website = "https://www.curseforge.com/minecraft/mc-mods/mod-name-tooltip"
+issues = "https://github.com/mezz/ModNameTooltip/issues?q=is%3Aissue"
+source = "https://github.com/mezz/ModNameTooltip"
+categories = ["map-information"]
+added = 2026-12-12T13:32:39.292097241-07:00
+last-updated = 2025-05-29T13:00:59.593Z
