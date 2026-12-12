@@ -686,8 +686,7 @@ def update_mod_side(mod_slug, new_side, modpack_dir=None):
         else:
             print(f"  Warning: Could not find TOML file for {mod_slug} in {modpack_dir}")
     else:
-        modpacks = mod_entry.get("modpacks", {})
-        installed_in = modpacks.get("installed_in", [])
+        installed_in = data.list_modpacks_with_mod(mod_slug)
         for pack_dir in installed_in:
             mod_file = packwiz.find_mod_file(pack_dir, mod_slug)
             if mod_file:
