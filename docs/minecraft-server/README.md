@@ -10,6 +10,8 @@ and the itzg/minecraft-server Docker image used for running the server.
 - **[itzg Docker Image](itzg-docker-image.md)** - Documentation about the
   itzg/minecraft-server Docker image, including data directory structure,
   volume mounts, and file management
+- **[Legacy Spigot Server](legacy-spigot-server.md)** - The plugins an
+  earlier Spigot server ran, kept as a list of candidate features
 
 ## Related Documentation
 
@@ -17,4 +19,3 @@ and the itzg/minecraft-server Docker image used for running the server.
   operational procedures
 - Server configuration: `../../server/` - Server configuration files and
   templates
-
