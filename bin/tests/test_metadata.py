@@ -78,7 +78,9 @@ def test_merge_metadata_first_time(temp_repo):
     
     mod = data.get_mod("test-mod")
     assert mod["curseforge_id"] == 12345
-    assert mod["side"] == "both"
+    # Side is a metadata tag, set elsewhere; merge_metadata drops it.
+    assert "side" not in mod
+    assert "side" not in mod["metadata"]
     assert mod["metadata"]["website"] == "https://example.com"
     assert mod["metadata"]["categories"] == ["library"]
 
@@ -105,15 +107,11 @@ def test_merge_metadata_version_specific_differences(temp_repo):
     
     mod = data.get_mod("test-mod")
     # Canonical should remain unchanged
-    assert mod["side"] == "both"
     assert mod["metadata"]["categories"] == ["library"]
-    
-    # Version-specific should have differences
-    assert "versions" in mod
-    assert "test-modpack-1.21.1" in mod["versions"]
+
+    # Version-specific holds only the differences; side is never stored
     version_meta = mod["versions"]["test-modpack-1.21.1"]["metadata"]
-    assert version_meta["side"] == "client"
-    assert version_meta["categories"] == ["library", "utility"]
+    assert version_meta == {"categories": ["library", "utility"]}
 
 
 def test_merge_metadata_same_values_no_version_specific(temp_repo):
@@ -136,19 +134,15 @@ def test_merge_metadata_same_values_no_version_specific(temp_repo):
 
 
 def test_merge_metadata_side_differences(temp_repo):
-    """Test merging metadata with side differences."""
-    # First modpack
-    metadata1 = {"side": "both"}
-    data.merge_metadata("test-mod", metadata1, "test-modpack-1.20.1")
-    
-    # Second modpack with different side
-    metadata2 = {"side": "client"}
-    data.merge_metadata("test-mod", metadata2, "test-modpack-1.21.1")
-    
+    """A side difference between modpacks stores nothing.
+
+    Side is a metadata tag, not version-specific metadata, so merge_metadata
+    drops it rather than recording a per-modpack override.
+    """
+    data.merge_metadata("test-mod", {"side": "both"}, "test-modpack-1.20.1")
+    data.merge_metadata("test-mod", {"side": "client"}, "test-modpack-1.21.1")
+
     mod = data.get_mod("test-mod")
-    # Canonical side should be "both"
-    assert mod["side"] == "both"
-    
-    # Version-specific side should be "client"
-    assert mod["versions"]["test-modpack-1.21.1"]["metadata"]["side"] == "client"
+    assert "side" not in mod
+    assert "versions" not in mod
 
