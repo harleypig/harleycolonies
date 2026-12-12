@@ -6,4 +6,3 @@ title: Technical Documentation and References
 - [Baritone Settings Reference](baritone) - Links to Baritone settings
 - [Resources](technical/resources) - Development resources and tools
 - [Possible Tags](technical/possible-tags) - Tag reference documentation
-

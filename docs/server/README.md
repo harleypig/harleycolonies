@@ -19,16 +19,19 @@ details. **Do not make these documents publicly accessible.**
 ## Quick Reference
 
 ### First Time Setup
+
 1. Read [Setup](setup.md) for initial server configuration
 2. Configure security per [Security](security.md)
 3. Set up infrastructure per [Infrastructure](infrastructure.md)
 
 ### Regular Operations
+
 - Updates: See [Deployment](deployment.md)
 - Security maintenance: See [Security](security.md)
 - Infrastructure changes: See [Infrastructure](infrastructure.md)
 
 ### Emergency Procedures
+
 - Server issues: See [Deployment](deployment.md#emergency-procedures)
 - Security incidents: See [Security](security.md#incident-response)
 - Infrastructure problems: See [Infrastructure](infrastructure.md#disaster-recovery)
@@ -39,4 +42,3 @@ details. **Do not make these documents publicly accessible.**
   and architectural decisions
 - Server configuration: `server/` - Server configuration files and
   templates
-

@@ -2,7 +2,9 @@
 title: Simple Parent/Child Instructions
 ---
 
-*(Instructions for designing a building where one structure is embedded inside another — e.g., courier inside warehouse.)*
+## Simple Parent/Child Instructions
+
+(Instructions for designing a building where one structure is embedded inside another — e.g., courier inside warehouse.)
 
 **Purpose:** Use this when you want a child building to physically exist inside a parent building or decoration.
 
@@ -37,7 +39,7 @@ title: Simple Parent/Child Instructions
 
 ## Auto-Leveling Parent/Child Instructions
 
-*(Instructions for when the child automatically upgrades whenever the parent upgrades.)*
+(Instructions for when the child automatically upgrades whenever the parent upgrades.)
 
 **Purpose:** Useful when the child is purely decorative or has no level-dependent functional blocks.
 
@@ -103,7 +105,12 @@ title: Simple Parent/Child Instructions
 * Repeat for **Warehouse Level 2 + Courier Level 2**, **Warehouse Level 3 + Courier Level 3**, etc.
 * When the Warehouse upgrades, the Courier upgrades **automatically** in lockstep.
 
-**Caveats:** This demonstrates auto-leveling with a *functional* child (Courier) and therefore is **not generally recommended**. Expect to resolve overlapping blocks after pasting levels and watch for functional-block transitions (e.g., racks). If players may not have Courier research unlocked at the time the Warehouse is available, prefer the **Level 0 Child-Block** method instead.
+**Caveats:** This demonstrates auto-leveling with a *functional* child
+(Courier) and therefore is **not generally recommended**. Expect to resolve
+overlapping blocks after pasting levels and watch for functional-block
+transitions (e.g., racks). If players may not have Courier research unlocked
+at the time the Warehouse is available, prefer the **Level 0 Child-Block**
+method instead.
 
 ---
 

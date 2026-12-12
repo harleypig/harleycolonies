@@ -8,12 +8,14 @@ and infrastructure management. This is operational documentation.
 ### Instance Selection
 
 Considerations for instance selection:
+
 - Expected player count
 - Modpack size and complexity
 - World size and generation requirements
 - Budget constraints
 
 Recommended starting points:
+
 - **Small (2-5 players)**: Shared CPU, 4GB RAM, 2 vCPU
 - **Medium (5-15 players)**: Dedicated CPU, 8GB RAM, 4 vCPU
 - **Large (15+ players)**: Dedicated CPU, 16GB+ RAM, 8+ vCPU
@@ -52,6 +54,7 @@ For production deployments, use Linode Block Storage for data directory:
    - Note device path (e.g., `/dev/disk/by-id/...`)
 
 3. **Format and Mount**
+
    ```bash
    # Format (first time only)
    sudo mkfs.ext4 /dev/disk/by-id/...
@@ -68,7 +71,8 @@ For production deployments, use Linode Block Storage for data directory:
 
 4. **Persistent Mount**
    Add to `/etc/fstab`:
-   ```
+
+   ```text
    /dev/disk/by-id/... /mnt/minecraft-data ext4 defaults,noatime 0 2
    ```
 
@@ -93,7 +97,8 @@ For production deployments, use Linode Block Storage for data directory:
 2. **Configure DNS Records**
 
    **A Record** (IPv4):
-   ```
+
+   ```text
    Type: A
    Name: @ (or subdomain like mc)
    Value: <Linode IP address>
@@ -101,7 +106,8 @@ For production deployments, use Linode Block Storage for data directory:
    ```
 
    **AAAA Record** (IPv6, if available):
-   ```
+
+   ```text
    Type: AAAA
    Name: @ (or subdomain)
    Value: <Linode IPv6 address>
@@ -109,7 +115,8 @@ For production deployments, use Linode Block Storage for data directory:
    ```
 
    **SRV Record** (for Minecraft):
-   ```
+
+   ```text
    Type: SRV
    Name: _minecraft._tcp
    Priority: 5
@@ -135,6 +142,7 @@ For production deployments, use Linode Block Storage for data directory:
 ### Port Configuration
 
 Standard ports:
+
 - **25565**: Minecraft server (TCP)
 - **25575**: RCON (TCP, restrict access)
 - **22**: SSH (TCP, restrict access)
@@ -149,6 +157,7 @@ Standard ports:
 ### IPv6 Configuration
 
 If using IPv6:
+
 - Configure IPv6 address in Linode
 - Add AAAA DNS record
 - Update firewall rules for IPv6
@@ -159,6 +168,7 @@ If using IPv6:
 ### Backup Storage
 
 Options for backup storage:
+
 - **Linode Object Storage**: S3-compatible object storage
 - **Linode Block Storage**: Additional volume for backups
 - **External Storage**: AWS S3, Backblaze B2, etc.
@@ -172,6 +182,7 @@ Options for backup storage:
 ### Backup Automation
 
 Set up automated backups:
+
 - Use cron for scheduled backups
 - Upload to object storage
 - Rotate old backups automatically
@@ -182,6 +193,7 @@ Set up automated backups:
 ### System Monitoring
 
 Monitor:
+
 - CPU usage
 - Memory usage
 - Disk usage
@@ -191,6 +203,7 @@ Monitor:
 ### Application Monitoring
 
 Monitor:
+
 - Server TPS (Ticks Per Second)
 - Player count
 - Memory usage (JVM)
@@ -200,6 +213,7 @@ Monitor:
 ### Alerting
 
 Set up alerts for:
+
 - High CPU/memory usage
 - Disk usage > 80%
 - Server crashes
@@ -209,6 +223,7 @@ Set up alerts for:
 ### Monitoring Tools
 
 Consider using:
+
 - Linode Longview (built-in monitoring)
 - Prometheus + Grafana
 - Custom monitoring scripts
@@ -291,4 +306,3 @@ Consider using:
 - [ ] Alerting configured
 - [ ] Documentation updated
 - [ ] Access controls documented
-

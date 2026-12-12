@@ -40,4 +40,3 @@ pytest bin/tests/ --cov=mod_manager --cov-report=html
 - `sample_mod_data` - Sample mod data for testing
 - `sample_modpack_dir` - Sample modpack directory structure
 - `sample_mod_toml` - Sample mod .pw.toml file
-

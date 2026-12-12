@@ -4,7 +4,7 @@ title: Possible Groupings
 
 ## Possible Groupings
 
-**Be careful of requirement loops**
+**Be careful of requirement loops.**
 
 ### Initial
 
@@ -63,7 +63,6 @@ Maybe integrate these with townhall?
 - cookery
 - baker
   - requires 1 furnace
-
 
 ### Husbandry
 
@@ -175,7 +174,6 @@ bring them home).
   - requires 1 practice dummy per hut level (carved pumpkin on hay bale)
   - requires 1 bed per hut level
 
-
 ### Mine Shaft
 
 TBD
@@ -190,4 +188,3 @@ TBD
   - intersections: 4 way, 3 way, corner
 - parks
 - what else?
-

@@ -43,17 +43,20 @@ docker-compose exec -it mc rcon-cli
 ### Update Procedure
 
 1. **Backup Current State**
+
    ```bash
    # Backup data directory
    tar -czf backup-$(date +%Y%m%d-%H%M%S).tar.gz $DATA_DIR
    ```
 
 2. **Stop Server**
+
    ```bash
    docker-compose stop mc
    ```
 
 3. **Update Docker Image**
+
    ```bash
    docker-compose pull
    ```
@@ -73,6 +76,7 @@ docker-compose exec -it mc rcon-cli
    - Or manually update plugin JARs in `${DATA_DIR}/plugins/`
 
 7. **Start Server**
+
    ```bash
    docker-compose up -d
    ```
@@ -126,6 +130,7 @@ Set up automated backups using cron:
 ```
 
 Example backup script:
+
 ```bash
 #!/bin/bash
 BACKUP_DIR="/backups/minecraft"
@@ -197,6 +202,7 @@ When updating server configuration:
 4. Verify changes took effect
 
 Common configuration files:
+
 - `server.properties` - Server settings
 - `bukkit.yml` - Bukkit settings
 - `spigot.yml` - Spigot settings
@@ -207,11 +213,13 @@ Common configuration files:
 If an update causes issues:
 
 1. **Stop Server**
+
    ```bash
    docker-compose stop mc
    ```
 
 2. **Restore Backup**
+
    ```bash
    # Restore data directory
    tar -xzf backup-YYYYMMDD.tar.gz -C /
@@ -222,6 +230,7 @@ If an update causes issues:
    - Restore previous `docker-compose.yml` if needed
 
 4. **Start Server**
+
    ```bash
    docker-compose up -d
    ```
@@ -255,4 +264,3 @@ If an update causes issues:
 4. Review firewall rules
 5. Restore from clean backup if compromised
 6. See `security.md` for security procedures
-

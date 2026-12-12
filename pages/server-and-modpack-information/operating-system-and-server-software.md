@@ -116,4 +116,3 @@ documented separately in the repository's private documentation directory
 (`server/`). This separation ensures sensitive operational information
 remains private while making architectural decisions and research
 findings publicly accessible.
-

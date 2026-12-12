@@ -15,7 +15,7 @@ before moving on to more advanced hut and worker creation.
 Keep in mind that housing is going to be needed to provide both new workers
 and space for them.
 
-## First things first.
+## First things first
 
 Create at least one additonal builder and house. Best practice is to spread
 them out so that building huts goes faster.

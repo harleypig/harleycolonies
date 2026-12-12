@@ -38,7 +38,7 @@ Alphabetical. Each link jumps to the section that discusses the setting.
 
 The two interact in `MovementHelper.switchToBestToolFor`:
 
-```
+```java
 if (autoTool && !assumeExternalAutoTool) {
     // actually switch slot
 }

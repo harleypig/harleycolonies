@@ -67,7 +67,10 @@ bin/modpack-manager mod sync --from <modpack-dir> [--slug <mod-slug>]
 bin/modpack-manager mod refresh <mod-slug> [--modpack <modpack-dir>] [--force-remote]
 ```
 
-**Note**: `mod create` requires `--modpack` and the modpack directory must exist. The command uses `packwiz curseforge add` to install the mod. If the mod exists but no matching file is found for the modpack, it will automatically be marked as rejected in `modpacks/mods.yaml`.
+**Note**: `mod create` requires `--modpack` and the modpack directory must
+exist. The command uses `packwiz curseforge add` to install the mod. If the
+mod exists but no matching file is found for the modpack, it will
+automatically be marked as rejected in `modpacks/mods.yaml`.
 
 #### Modpack Commands
 
@@ -330,6 +333,7 @@ Use `modpack-manager modpack migrate-state` once to migrate existing central
 #### Workflow Integration
 
 The typical workflow is:
+
 1. Use `modpack-manager modpack create` to create a new modpack
 2. Use `modpack-manager mod create` to create mod entries and install mods
    using Packwiz

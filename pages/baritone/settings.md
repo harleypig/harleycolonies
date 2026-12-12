@@ -14,13 +14,13 @@ see [`set` in system](system#set-setting-settings).
 Settings are stored in `minecraft/baritone/settings.txt`, one
 per line:
 
-```
+```text
 settingname value
 ```
 
 For example:
 
-```
+```text
 allowBreak true
 blockBreakSpeed 6
 costHeuristic 3.563
@@ -28,7 +28,7 @@ costHeuristic 3.563
 
 Comments use `#` or `//`:
 
-```
+```text
 # this is a comment
 allowBreak true
 ```

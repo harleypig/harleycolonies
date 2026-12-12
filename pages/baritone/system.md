@@ -150,7 +150,7 @@ Two common actions have top-level aliases in `DefaultCommands`:
 - List and modified views are paginated and clickable. Each
   setting shows its name, its type in gray parens, and hovering
   shows current value, default value, and type. Clicking
-  populates `<prefix>set <name> ` in the chat box for you to
+  populates `<prefix>set <name>` in the chat box for you to
   finish.
 - Writing a value logs the old value as a clickable "click to
   revert" line, so undoing a single setting change is one click.

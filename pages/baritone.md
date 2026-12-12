@@ -10,7 +10,7 @@ to one feature and explains them in context.
 
 ## Source reference
 
-- **Repository:** https://github.com/cabaletta/baritone
+- **Repository:** <https://github.com/cabaletta/baritone>
 - **Branch:** `1.21.1`
 - **Pinned commit:** [`fb74e10`](https://github.com/cabaletta/baritone/commit/fb74e10248df894871bd49b62411a6c8841ada49)
   (merge of `1.20.5` → `1.21.1`, 2026-01-01)

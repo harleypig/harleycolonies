@@ -26,7 +26,7 @@ The `itzg/minecraft-server` image stores all server data in `/data` within the
 container, which is mounted from `${DATA_DIR}` on the host. The typical
 structure includes:
 
-```
+```text
 ${DATA_DIR}/
   server.properties          # Server configuration
   eula.txt                   # EULA acceptance (auto-generated)
@@ -102,4 +102,3 @@ The docker-compose configuration mounts two directories:
 - [Environment Variables](https://docker-minecraft-server.readthedocs.io/en/latest/variables/)
 - [Data Directory](https://docker-minecraft-server.readthedocs.io/en/latest/data-directory/)
 - [Hybrid Server Types](https://docker-minecraft-server.readthedocs.io/en/latest/types-and-platforms/server-types/hybrids/)
-

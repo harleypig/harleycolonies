@@ -14,7 +14,7 @@ documenting what I find here.
 
 Here is an example of what a modpack structure might look like:
 
-```
+```text
 modpack/
 ├── config/
 │   ├── mod1-config.toml

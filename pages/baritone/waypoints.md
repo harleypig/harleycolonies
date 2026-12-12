@@ -174,7 +174,7 @@ when one already exists at exactly the same block position.
 This means you can treat tags as loose categories and keep the
 name field for disambiguation:
 
-```
+```text
 wp s home mycolony
 wp s home friendcolony
 wp s bed remotecamp1
@@ -216,7 +216,7 @@ only match (ignoring `mycolony`) or tries to use `mycolony` as a
 paginator page number and errors. To path to a specifically-
 named waypoint, drop the alias and use the selector directly:
 
-```
+```text
 wp goto mycolony
 ```
 
