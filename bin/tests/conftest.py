@@ -22,72 +22,13 @@ def temp_repo(tmp_path, monkeypatch):
     repo.mkdir()
 
     # Create directory structure
-    (repo / "mods").mkdir()
+    (repo / "moddata").mkdir()
     (repo / "pages" / "mods").mkdir(parents=True)
-    (repo / "bin" / "mod_manager").mkdir(parents=True)
-    (repo / "bin").mkdir(parents=True, exist_ok=True)
-    
-    # Create resources directory
-    resources_dir = repo / "bin" / "resources"
-    resources_dir.mkdir(parents=True, exist_ok=True)
-    
-    # Create wiki template file
-    template_file = resources_dir / "mod-page.template.j2"
-    template_file.write_text("""---
-title: {{ name }}
-tag: modpack
-{% if categories %}categories:
-{% for category in categories %}  - {{ category }}
-{% endfor %}{% endif %}
----
-
-## {{ name }}
-
-{{ description }}
-
-### Side
-
-{{ side }}
-
-### Modpacks
-
-{% if installed_in %}
-This mod is installed in the following modpacks:
-
-{% for modpack in installed_in %}
-- {{ modpack }}
-{% endfor %}
-{% else %}
-This mod is not currently installed in any modpacks.
-{% endif %}
-""")
-    
-    # Create mods index template file
-    index_template_file = resources_dir / "mods-index-template.j2"
-    index_template_file.write_text("""---
-title: Mods
----
-
-This page lists all mods across all modpacks in mods/mods.yaml, grouped by category.
-
-{% for category in sorted_categories -%}
-## {{ category }}
-
-{% for mod_slug, display_name in categorized_mods[category] -%}
-- [{{ display_name }}](mods/{{ mod_slug }}.md)
-{% endfor %}
-{% endfor %}
-{%- if uncategorized_mods -%}
-## Uncategorized
-
-{% for mod_slug, display_name in uncategorized_mods -%}
-- [{{ display_name }}](mods/{{ mod_slug }}.md)
-{% endfor -%}
-{% endif -%}
-""")
+    # No template files here: wiki.py loads its Jinja templates from the real
+    # bin/resources/, relative to its own file, not from the repo root.
 
     # Create empty mods.yaml
-    mods_yaml = repo / "mods" / "mods.yaml"
+    mods_yaml = repo / "moddata" / "mods.yaml"
     with open(mods_yaml, "w") as f:
         yaml.dump({"mods": {}}, f)
 
@@ -124,15 +65,16 @@ This page lists all mods across all modpacks in mods/mods.yaml, grouped by categ
 
 @pytest.fixture
 def sample_mod_data():
-    """Sample mod data for testing."""
+    """Sample mod entry in the current moddata/mods.yaml schema.
+
+    Side is a metadata tag; modpack membership lives in per-modpack state
+    files, not in the entry.
+    """
     return {
         "name": "Test Mod",
         "description": "A test mod",
-        "side": "both",
         "curseforge_id": 12345,
-        "modpacks": {
-            "installed_in": ["test-modpack-1.20.1"],
-        },
+        "metadata": {"tags": ["both"]},
     }
 
 

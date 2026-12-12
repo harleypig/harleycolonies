@@ -10,7 +10,7 @@ bin/
     mpmanager/          the package under test
     tests/
         conftest.py     shared fixtures
-        test_*.py       13 modules, one per area
+        test_*.py       one module per area
 ```
 
 Areas covered: `cli`, `commands`, `data`, `integration`, `metadata`,
@@ -39,43 +39,42 @@ touches real repository files. Because it is autouse, every test gets it
 whether or not it asks — meaning a change to that fixture's layout affects
 the entire suite at once.
 
-## Known failure: the suite is red on `master`
+## Status: green, not yet a required check
 
-**34 of 103 tests fail**, and have been failing before any conventions work.
-This is fixture drift, not flaky tests:
+The suite passes in full, file by file, and test by test, in any order.
+The `tests` CI job runs on pull requests and on pushes to `master`.
 
-- `conftest.py` builds a `mods/` directory and mod entries with a flat
-  schema.
-- The code moved to a nested schema with `mod["modpacks"]` and `mod["side"]`,
-  and the store is now `moddata/` (`data.py` resolves
-  `get_repo_root() / "moddata" / "mods.yaml"`).
+The schema the tests assert is the current one:
 
-So the failures surface as `KeyError: 'modpacks'`, `KeyError: 'side'`, and
-path assertions against `mods/`. The 69 passing tests are the ones that never
-touch the changed schema.
+- the store is `moddata/mods.yaml`, and the `temp_repo` fixture builds it
+  there;
+- side is a **metadata tag** (`metadata.tags` holds one of `client`,
+  `server`, `both`), never a top-level `side` key and never version-specific
+  metadata;
+- modpack membership is **per-modpack state** in
+  `moddata/<pack>/mods.yaml` (`{mods: {slug: {status, reason?}}}`), read
+  through `data.load_modpack_state`, `data.get_modpack_list` and
+  `data.list_modpacks_with_mod` — not a `modpacks` key in the mod entry.
 
-Note the two senses of the word: `modpacks` is still a **key** inside a mod
-entry (which packs it is in), while the **directory** is now `moddata/`.
-Fixture repairs need both right.
+Two isolation rules the suite depends on:
 
-A second defect: the suite is **order-dependent**. `test_packwiz.py` and
-`test_toml_updates.py` pass in isolation but fail in the full run, so the
-full-suite figure overstates the real breakage by 7.
+- **Stub a real module only through `monkeypatch` or `patch`**, never by
+  assigning to its attribute. A plain assignment outlives the test and leaks
+  into every later one.
+- **Name the parameters a `@patch` decorator injects** (`mock_packwiz`,
+  …) ahead of the fixtures. The decorator fills the leading positional
+  parameters, so a fixture named first receives the mock instead.
 
 Consequences to respect:
 
-- **pytest is not a required check** on the `master` ruleset — a permanently
-  red required check would block every merge, including auto-merge. It runs
-  and reports; it does not gate.
-- Until it is fixed, **a green CI badge does not mean the tooling is
-  verified**. Treat `bin/mpmanager/` changes as effectively untested and lean
-  on manual verification.
-- Fixing the fixtures is tracked as an issue, and promoting pytest to a
-  required check is the closing step of that work.
+- **pytest is not yet a required check** on the `master` ruleset. Promoting
+  it is the closing step of the fixture-repair issue, taken once the job is
+  green on `master`.
+- `test_packwiz.py`, `test_sync.py` and `test_toml_updates.py` cover code due
+  to be retired with the move to packwiz-native tooling; they go with it.
 
 ## The bar
 
 Per the global `testing.md`: cover success and failure paths, and each bug
 fix lands a regression test that fails before the fix. New tests should use
-the current `moddata/` schema — do not copy the stale fixture patterns from
-the failing modules.
+the current `moddata/` schema described above.

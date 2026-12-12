@@ -55,12 +55,19 @@ def test_validate_mod_data_valid():
     assert error is None
 
 
-def test_validate_mod_data_invalid_side():
-    """Test validating mod data with invalid side."""
-    mod_data = {"side": "invalid"}
+def test_validate_mod_data_invalid_tags():
+    """Side is a metadata tag, so the tags list is what gets validated."""
+    mod_data = {"metadata": {"tags": "both"}}
     valid, error = validation.validate_mod_data(mod_data)
     assert valid is False
-    assert "side" in error.lower()
+    assert "tags" in error.lower()
+
+
+def test_validate_mod_data_top_level_side_ignored():
+    """A legacy top-level side is no longer validated."""
+    valid, error = validation.validate_mod_data({"side": "invalid"})
+    assert valid is True
+    assert error is None
 
 
 def test_validate_mod_data_invalid_modpacks():

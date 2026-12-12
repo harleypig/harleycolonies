@@ -17,7 +17,7 @@ def test_get_repo_root(temp_repo):
 def test_get_mod_dir(temp_repo):
     """Test getting mod directory."""
     mod_dir = wiki.get_mod_dir("test-mod")
-    assert mod_dir == temp_repo / "mods" / "test-mod"
+    assert mod_dir == temp_repo / "moddata" / "test-mod"
 
 
 def test_get_wiki_page_path(temp_repo):
@@ -33,63 +33,38 @@ def test_has_custom_wiki_false(temp_repo):
 
 def test_has_custom_wiki_true(temp_repo):
     """Test checking for custom wiki when it exists."""
-    mod_dir = temp_repo / "mods" / "test-mod"
+    mod_dir = temp_repo / "moddata" / "test-mod"
     mod_dir.mkdir(parents=True)
     (mod_dir / "wiki.md").write_text("# Custom Wiki Content")
     assert wiki.has_custom_wiki("test-mod") is True
 
 
 def test_generate_simple_wiki_page(temp_repo, sample_mod_data):
-    """Test generating simple wiki page with Jinja2 template."""
-    # Create template file
-    resources_dir = temp_repo / "bin" / "resources"
-    resources_dir.mkdir(parents=True, exist_ok=True)
-    template_file = resources_dir / "mod-page.template.j2"
-    template_file.write_text("""---
-title: {{ name }}
-tag: modpack
-{% if categories %}categories:
-{% for category in categories %}  - {{ category }}
-{% endfor %}{% endif %}
----
+    """Render a page through the real bin/resources template."""
+    from mpmanager import data
 
-## {{ name }}
+    sample_mod_data["metadata"]["categories"] = ["test-category"]
+    data.add_to_modpack("test-mod", "test-modpack-1.20.1", "installed_in")
 
-{{ description }}
-
-### Side
-
-{{ side }}
-
-### Modpacks
-
-{% if installed_in %}
-This mod is installed in the following modpacks:
-
-{% for modpack in installed_in %}
-- {{ modpack }}
-{% endfor %}
-{% else %}
-This mod is not currently installed in any modpacks.
-{% endif %}
-""")
-    
-    # Add categories to sample data for testing
-    sample_mod_data["metadata"] = {"categories": ["test-category"]}
-    
     content = wiki.generate_simple_wiki_page("test-mod", sample_mod_data)
-    assert "title: Test Mod" in content
-    assert "tag: modpack" in content
-    assert "categories:" in content
-    assert "  - test-category" in content
-    assert "## Test Mod" in content
-    assert "### Side" in content
-    assert "### Modpacks" in content
+    assert content.startswith("---\ntitle: Test Mod\n")
+    assert "categories:\n  - test-category\n" in content
+    assert "Client/Server: both" in content
+    assert "A test mod" in content
+    assert "## Modpacks" in content
+    assert "- test-modpack-1.20.1" in content
+
+
+def test_generate_simple_wiki_page_side_unknown(temp_repo):
+    """A mod with no side tag renders as unknown and lists no modpacks."""
+    content = wiki.generate_simple_wiki_page("test-mod", {"name": "Test Mod"})
+    assert "Client/Server: unknown" in content
+    assert "not currently installed in any modpacks" in content
 
 
 def test_generate_custom_wiki_page(temp_repo, sample_mod_data):
     """Test generating custom wiki page."""
-    mod_dir = temp_repo / "mods" / "test-mod"
+    mod_dir = temp_repo / "moddata" / "test-mod"
     mod_dir.mkdir(parents=True)
     (mod_dir / "wiki.md").write_text("# Custom Content\n\nSome custom text.")
 
@@ -109,7 +84,7 @@ def test_generate_wiki_page_simple(temp_repo, sample_mod_data):
 
 def test_generate_wiki_page_custom(temp_repo, sample_mod_data):
     """Test generating wiki page (custom)."""
-    mod_dir = temp_repo / "mods" / "test-mod"
+    mod_dir = temp_repo / "moddata" / "test-mod"
     mod_dir.mkdir(parents=True)
     (mod_dir / "wiki.md").write_text("# Custom Wiki")
 

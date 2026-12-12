@@ -17,7 +17,7 @@ def test_add_mod(temp_repo):
     mod = data.get_mod("test-mod")
     assert mod is not None
     assert mod["curseforge_id"] == 12345
-    assert mod["side"] == "both"
+    assert mod["metadata"]["tags"] == ["both"]
 
 
 def test_add_mod_duplicate(temp_repo):
@@ -33,7 +33,7 @@ def test_update_mod(temp_repo):
     result = commands.update_mod("test-mod", side="client")
     assert result == 0
     mod = data.get_mod("test-mod")
-    assert mod["side"] == "client"
+    assert mod["metadata"]["tags"] == ["client"]
 
 
 def test_update_mod_not_found(temp_repo):
@@ -58,37 +58,35 @@ def test_remove_mod_not_found(temp_repo):
 
 @patch("mpmanager.commands.validation")
 @patch("mpmanager.commands.packwiz")
-def test_modpack_add(temp_repo, sample_modpack_dir):
+def test_modpack_add(mock_packwiz, mock_validation, temp_repo, sample_modpack_dir):
     """Test adding mod to modpack."""
-    import mpmanager.commands as cmd_module
-    cmd_module.packwiz.get_modpack_path = lambda d: temp_repo / d
-    cmd_module.packwiz.find_mod_file = lambda d, s: "test-mod.pw.toml"
-    cmd_module.packwiz.get_mod_side_from_packwiz = lambda d, f: "both"
+    mock_packwiz.get_modpack_path = lambda d: temp_repo / d
+    mock_packwiz.find_mod_file = lambda d, s: "test-mod.pw.toml"
+    mock_packwiz.get_mod_side_from_packwiz = lambda d, f: "both"
 
-    cmd_module.validation.check_packwiz_available.return_value = (True, None)
-    cmd_module.validation.validate_mod_data.return_value = (True, None)
-    cmd_module.validation.validate_mod_id.return_value = (True, None)
-    cmd_module.packwiz.install_mod.return_value = MagicMock(returncode=0)
+    mock_validation.check_packwiz_available.return_value = (True, None)
+    mock_validation.validate_mod_data.return_value = (True, None)
+    mock_validation.validate_mod_id.return_value = (True, None)
+    mock_packwiz.install_mod.return_value = MagicMock(returncode=0)
 
     commands.add_mod("test-mod", curseforge_id=12345)
     result = commands.modpack_add("test-modpack-1.20.1", "test-mod")
     assert result == 0
+    assert data.get_modpack_list("test-mod", "test-modpack-1.20.1") == "installed_in"
+    assert data.get_mod("test-mod")["metadata"]["tags"] == ["both"]
 
 
 @patch("mpmanager.commands.packwiz")
-@patch("mpmanager.commands.validation")
-def test_modpack_remove(temp_repo, sample_modpack_dir):
-    """Test removing mod from modpack."""
-    import mpmanager.commands as cmd_module
-    cmd_module.packwiz.get_modpack_path = lambda d: temp_repo / d
-    cmd_module.packwiz.find_mod_file = lambda d, s: "test-mod.pw.toml"
-    cmd_module.packwiz.remove_mod.return_value = MagicMock(returncode=0)
-    cmd_module.validation.validate_mod_data.return_value = (True, None)
+def test_modpack_remove_mod(mock_packwiz, temp_repo, sample_modpack_dir):
+    """Test removing mod from modpack (the CLI's `modpack remove-mod`)."""
+    mock_packwiz.find_mod_file = lambda d, s: "test-mod.pw.toml"
+    mock_packwiz.remove_mod.return_value = MagicMock(returncode=0)
 
     commands.add_mod("test-mod")
     data.add_to_modpack("test-mod", "test-modpack-1.20.1", "installed_in")
-    result = commands.modpack_remove("test-modpack-1.20.1", "test-mod")
+    result = commands.modpack_remove_mod("test-modpack-1.20.1", "test-mod")
     assert result == 0
+    assert data.get_modpack_list("test-mod", "test-modpack-1.20.1") is None
 
 
 def test_modpack_reject(temp_repo):
@@ -96,9 +94,8 @@ def test_modpack_reject(temp_repo):
     commands.add_mod("test-mod")
     result = commands.modpack_reject("test-modpack-1.20.1", "test-mod", "Test reason")
     assert result == 0
-    mod = data.get_mod("test-mod")
-    rejected = mod["modpacks"]["rejected_in"]
-    assert any(r.get("modpack") == "test-modpack-1.20.1" for r in rejected)
+    state = data.load_modpack_state("test-modpack-1.20.1")
+    assert state["mods"]["test-mod"] == {"status": "rejected", "reason": "Test reason"}
 
 
 def test_list_mods_empty(temp_repo):
@@ -262,7 +259,7 @@ def test_mod_update(temp_repo):
     result = commands.mod_update("test-mod", side="client")
     assert result == 0
     mod = data.get_mod("test-mod")
-    assert mod["side"] == "client"
+    assert mod["metadata"]["tags"] == ["client"]
 
 
 def test_mod_update_curseforge_id(temp_repo):
@@ -274,13 +271,16 @@ def test_mod_update_curseforge_id(temp_repo):
     assert mod["curseforge_id"] == 12345
 
 
-def test_mod_remove_from_modpack(temp_repo, sample_modpack_dir):
+def test_mod_remove_from_modpack(temp_repo, sample_modpack_dir, monkeypatch):
     """Test mod remove from modpack."""
-    import mpmanager.commands as cmd_module
-    cmd_module.packwiz.get_modpack_path = lambda d: temp_repo / d
-    cmd_module.packwiz.find_mod_file = lambda d, s: "test-mod.pw.toml"
-    cmd_module.packwiz.remove_mod = MagicMock(return_value=MagicMock(returncode=0))
-    
+    # monkeypatch, not plain assignment: these stubs replace attributes on the
+    # real packwiz module and must be undone when the test ends.
+    monkeypatch.setattr(packwiz, "get_modpack_path", lambda d: temp_repo / d)
+    monkeypatch.setattr(packwiz, "find_mod_file", lambda d, s: "test-mod.pw.toml")
+    monkeypatch.setattr(
+        packwiz, "remove_mod", MagicMock(return_value=MagicMock(returncode=0))
+    )
+
     commands.add_mod("test-mod")
     data.add_to_modpack("test-mod", "test-modpack-1.20.1", "installed_in")
     result = commands.mod_remove("test-mod", from_modpack="test-modpack-1.20.1")

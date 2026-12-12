@@ -13,18 +13,17 @@ from mpmanager import commands, data, packwiz, wiki
 @patch("mpmanager.commands.packwiz")
 @patch("mpmanager.commands.validation")
 def test_full_workflow_add_mod_to_modpack(
-    temp_repo, sample_modpack_dir
+    mock_validation, mock_packwiz, temp_repo, sample_modpack_dir
 ):
     """Test full workflow: add mod, add to modpack, generate wiki."""
-    import mpmanager.commands as cmd_module
-    cmd_module.packwiz.get_modpack_path = lambda d: temp_repo / d
+    mock_packwiz.get_modpack_path = lambda d: temp_repo / d
 
-    cmd_module.validation.check_packwiz_available.return_value = (True, None)
-    cmd_module.validation.validate_mod_data.return_value = (True, None)
-    cmd_module.validation.validate_mod_id.return_value = (True, None)
-    cmd_module.packwiz.install_mod.return_value = MagicMock(returncode=0)
-    cmd_module.packwiz.find_mod_file.return_value = "test-mod.pw.toml"
-    cmd_module.packwiz.get_mod_side_from_packwiz.return_value = "both"
+    mock_validation.check_packwiz_available.return_value = (True, None)
+    mock_validation.validate_mod_data.return_value = (True, None)
+    mock_validation.validate_mod_id.return_value = (True, None)
+    mock_packwiz.install_mod.return_value = MagicMock(returncode=0)
+    mock_packwiz.find_mod_file.return_value = "test-mod.pw.toml"
+    mock_packwiz.get_mod_side_from_packwiz.return_value = "both"
 
     # 1. Add mod
     result = commands.add_mod("test-mod", curseforge_id=12345, side="both")
@@ -39,17 +38,18 @@ def test_full_workflow_add_mod_to_modpack(
     wiki_path = wiki.generate_wiki_page("test-mod", mod)
     assert wiki_path.exists()
 
-    # 4. Verify mod is in installed_in
-    mod = data.get_mod("test-mod")
-    assert "test-modpack-1.20.1" in mod["modpacks"]["installed_in"]
+    # 4. Verify the modpack's state lists the mod as installed, and the page
+    #    says so
+    assert data.list_modpacks_with_mod("test-mod") == ["test-modpack-1.20.1"]
+    content = wiki_path.read_text()
+    assert "Client/Server: both" in content
+    assert "- test-modpack-1.20.1" in content
 
 
 @patch("mpmanager.commands.packwiz")
-def test_workflow_reject_and_remove(temp_repo, sample_modpack_dir):
+def test_workflow_reject_and_remove(mock_packwiz, temp_repo, sample_modpack_dir):
     """Test workflow: reject mod, then remove from modpack."""
-    # Note: packwiz is already patched, but we need to set up the lambda
-    import mpmanager.commands as cmd_module
-    cmd_module.packwiz.get_modpack_path = lambda d: temp_repo / d
+    mock_packwiz.get_modpack_path = lambda d: temp_repo / d
 
     # Add mod
     commands.add_mod("test-mod")
@@ -59,22 +59,20 @@ def test_workflow_reject_and_remove(temp_repo, sample_modpack_dir):
     assert result == 0
 
     # Verify mod is in rejected_in
-    mod = data.get_mod("test-mod")
-    rejected = mod["modpacks"]["rejected_in"]
-    assert any(r.get("modpack") == "test-modpack-1.20.1" for r in rejected)
+    assert data.get_modpack_list("test-mod", "test-modpack-1.20.1") == "rejected_in"
 
-    # Verify mod is not in installed_in
-    assert "test-modpack-1.20.1" not in mod["modpacks"].get("installed_in", [])
+    # Verify mod is not listed as installed anywhere
+    assert data.list_modpacks_with_mod("test-mod") == []
 
 
 def test_workflow_custom_wiki(temp_repo):
     """Test workflow with custom wiki page."""
     # Create mod with custom wiki
-    mod_dir = temp_repo / "mods" / "test-mod"
+    mod_dir = temp_repo / "moddata" / "test-mod"
     mod_dir.mkdir(parents=True)
     (mod_dir / "wiki.md").write_text("# Custom Wiki\n\nCustom content here.")
 
-    mod_data = {"name": "Test Mod", "side": "both"}
+    mod_data = {"name": "Test Mod", "metadata": {"tags": ["both"]}}
     data.set_mod("test-mod", mod_data)
 
     # Generate wiki
