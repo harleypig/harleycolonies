@@ -1,0 +1,21 @@
+name = "Catalogue"
+filename = "catalogue-neoforge-1.21.1-1.11.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "6d67f855c20bc6392763cfb22e1152da4e8015b4"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 6926815
+project-id = 459701
+
+[metadata]
+[metadata.curseforge]
+website = "https://www.curseforge.com/minecraft/mc-mods/catalogue"
+issues = "https://github.com/MrCrayfish/Catalogue/issues"
+categories = ["library-api", "map-information", "utility-qol", "mc-miscellaneous"]
+added = 2026-12-12T13:32:35.668500314-07:00
+last-updated = 2025-08-25T14:04:06.81Z

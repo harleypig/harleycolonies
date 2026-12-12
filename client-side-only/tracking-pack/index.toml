@@ -1,0 +1,181 @@
+hash-format = "sha256"
+
+[[files]]
+file = "mods/autotorch.pw.toml"
+hash = "82d4e7691cbd96146e1af42871eab3e8dd0f99d6a068be061b9f63ec07a16524"
+metafile = true
+
+[[files]]
+file = "mods/catalogue.pw.toml"
+hash = "06d99be7f5fec445354dc804ad7ba98306660e7a51aaaa25245a58fdd5a8c5d2"
+metafile = true
+
+[[files]]
+file = "mods/compact-help-command.pw.toml"
+hash = "bcf946d3359306f2a8d8f27466a183e6dadf81e5232e8d043ef6ddc4c3698e12"
+metafile = true
+
+[[files]]
+file = "mods/compass-to-map.pw.toml"
+hash = "58a7d2f5bb2293c18cc5d6c77996fb86c41eec8e977c34c0fd9eed04124b1f76"
+metafile = true
+
+[[files]]
+file = "mods/ding.pw.toml"
+hash = "e2aa194008b118fb73431024b8726bf9876b5856811721a07f4a7655d8007c3a"
+metafile = true
+
+[[files]]
+file = "mods/distant-horizons.pw.toml"
+hash = "461004efed6ac871101a5a1fea18c5f1ae12414e1e316bbeb59958d8d0853067"
+metafile = true
+
+[[files]]
+file = "mods/durability-tooltip.pw.toml"
+hash = "91044869b5c597936f6841e23975c4a5082a6f7f7faf0d151a5b1a491d4ffc5f"
+metafile = true
+
+[[files]]
+file = "mods/enchantment-descriptions.pw.toml"
+hash = "88b9e727611f06350c407aeb4ccb41207b5058fef127abe0ff24c13505618aaf"
+metafile = true
+
+[[files]]
+file = "mods/forgematica.pw.toml"
+hash = "4db975b2ee5662e7ff24ed9d96539225ce2b056ae1d263d998407f230abc543f"
+metafile = true
+
+[[files]]
+file = "mods/held-item-tooltips.pw.toml"
+hash = "d01e1e18bc56a20fd1b37a5716e3fa9cf78704176389865dcbac7c13d3b34770"
+metafile = true
+
+[[files]]
+file = "mods/jea.pw.toml"
+hash = "1ccc097bae71a43b19598458f8b56e2c98011c40f0b428069b847eb0c7e8f6a5"
+metafile = true
+
+[[files]]
+file = "mods/jei-enhancements.pw.toml"
+hash = "61c652f6827957e722d285468ec9bf5030c0791dce9cad3625a5b3726bc147d0"
+metafile = true
+
+[[files]]
+file = "mods/jei-integration-reborn.pw.toml"
+hash = "35ab2e7e2b0b133cc9466dea553cf9ab916fad1f65564f277c65b8f7e14f17db"
+metafile = true
+
+[[files]]
+file = "mods/jer-integration.pw.toml"
+hash = "6895de012217623f56eade435bb9ae2fb9e8e12114648b9cb7c1da62ae473fa4"
+metafile = true
+
+[[files]]
+file = "mods/journeymap-extra-infoslots.pw.toml"
+hash = "708ae149cd60e7379a40897cb6cd9b278f1578fb532d87b60c767f00fc6f0786"
+metafile = true
+
+[[files]]
+file = "mods/journeymap-integration.pw.toml"
+hash = "bb9fd09de77332694de434f2d38fd1dcad204c7d133fcc71013c8c7a5fbb7d2b"
+metafile = true
+
+[[files]]
+file = "mods/journeymap.pw.toml"
+hash = "44220acd2c8e47d60804de0f538f7d9199305a420802201b2e93c9ce7386828f"
+metafile = true
+
+[[files]]
+file = "mods/just-enough-beacons-reforged.pw.toml"
+hash = "7ca67e45e5ff8092ea662cdab8d9c30341b69a5f6fcb3e9a42557ed3867a01b1"
+metafile = true
+
+[[files]]
+file = "mods/just-enough-crafting-tree-ject.pw.toml"
+hash = "66063e18a333b3c072f1bf6aabf78ebce53286748759e2625303516377a4c34e"
+metafile = true
+
+[[files]]
+file = "mods/just-enough-effect-descriptions-jeed.pw.toml"
+hash = "e869a63e93994ff0254ab63c7e5c14a713a0249fb06ed7c0ad35824ec31c8efc"
+metafile = true
+
+[[files]]
+file = "mods/just-enough-markers.pw.toml"
+hash = "f918b532fea43756eafe57a4a394be5531b6a7fc8f4ee12d89963d2c55bda8ac"
+metafile = true
+
+[[files]]
+file = "mods/just-enough-resources-jer.pw.toml"
+hash = "17823abb92b0fa339dcfaeb73b188eec80fb968ba9f64f47abf8637073c234c6"
+metafile = true
+
+[[files]]
+file = "mods/just-zoom.pw.toml"
+hash = "4c64dc39ebe1d44d39b5876848695d3f8d4670be71019509bf74905309ac2791"
+metafile = true
+
+[[files]]
+file = "mods/justenoughbreeding.pw.toml"
+hash = "c2e592ffd5962323e86b553b07fe0512a3429b37354ca4766c3b08bc88002701"
+metafile = true
+
+[[files]]
+file = "mods/mod-name-tooltip.pw.toml"
+hash = "497b2d6498a142c122d3bf18e0c4d4ac28c8d70b2f8c2ac98783650be7d409ba"
+metafile = true
+
+[[files]]
+file = "mods/smithing-template-viewer.pw.toml"
+hash = "b6f2fb9715f9bf97e43c222be47e444f357d54b036066b0baec5824586610243"
+metafile = true
+
+[[files]]
+file = "mods/soundsbegone.pw.toml"
+hash = "aaee7043e1bd982e8acb4bfb61afed0f59b0257e33861edeee3b8c8152ded190"
+metafile = true
+
+[[files]]
+file = "mods/spolii-inventory-sorter.pw.toml"
+hash = "1650b9dd71248b57f5bb2841c7b924be54351480337693e6641d020489310c7f"
+metafile = true
+
+[[files]]
+file = "resourcepacks/better-lanterns.pw.toml"
+hash = "17ea105b98d79a0be6ce20da3304f9ed1398c5d9d3ad24cea2c914a109ede78e"
+metafile = true
+
+[[files]]
+file = "resourcepacks/better-leaves.pw.toml"
+hash = "eb0b5f269171cd5b891d9bdf2c5da89698e21a71ffec1172ead75bc19411cbdc"
+metafile = true
+
+[[files]]
+file = "resourcepacks/clean-water.pw.toml"
+hash = "85536a165c81fbf91b310301d14520fb22a419dda7ce46946d5c8d18640cccdd"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fast-better-grass.pw.toml"
+hash = "b9362da7ce0d258d671a6b57177fe4816a326efda27ace533be93ce86c611857"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fresh-animations-extensions.pw.toml"
+hash = "2b8b43669c6d339c8835f6e4e790eaa5342c35f765399f3bcca5ffbaa9b14cdc"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fresh-animations-objects.pw.toml"
+hash = "d46d25e5eb08ca03367924784ed88301f53381aa1c581c5510de8deb25f19e0a"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fresh-animations.pw.toml"
+hash = "742f4b07528ec106652d911587cc261a8f1a9d9c1fb1fa378058185a5f2f9ca9"
+metafile = true
+
+[[files]]
+file = "resourcepacks/inconsolata.pw.toml"
+hash = "a6aa828e96d1fde1383bef06f1c5851c13a23ee742e9e07bc633519a0122712b"
+metafile = true

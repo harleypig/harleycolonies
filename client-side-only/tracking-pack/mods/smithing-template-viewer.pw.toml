@@ -1,0 +1,22 @@
+name = "Smithing Template Viewer for JEI/EMI"
+filename = "smithingtemplateviewer-1.0.4.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "4fea33926fafbd59f7434d1e4e64938ddee5d5db"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 7452053
+project-id = 1133580
+
+[metadata]
+[metadata.curseforge]
+website = "https://www.curseforge.com/minecraft/mc-mods/smithing-template-viewer"
+issues = "https://github.com/Buuz135/SmithingTemplateViewer/issues"
+source = "https://github.com/Buuz135/SmithingTemplateViewer"
+categories = ["mc-addons", "cosmetic"]
+added = 2026-12-12T13:32:33.310017862-07:00
+last-updated = 2026-01-12T21:37:18.853Z

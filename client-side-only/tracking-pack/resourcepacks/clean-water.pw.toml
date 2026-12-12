@@ -1,0 +1,13 @@
+name = "CLEAN WATER"
+filename = "Clean Water.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/NSlxBLlK/versions/TEU3IYSC/Clean%20Water.zip"
+hash-format = "sha512"
+hash = "a6420e8fe90c2c420cce0eec4b713d8f65fa2895275e8036721c914c2db29044e0986c9a8ea3305261093a68b00f8a0f8291a4b8d052c1798edb52c1968f646b"
+
+[update]
+[update.modrinth]
+mod-id = "NSlxBLlK"
+version = "TEU3IYSC"

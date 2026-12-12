@@ -1,0 +1,23 @@
+name = "Distant Horizons: A Level of Detail mod"
+filename = "DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "6646ca07ee59ceb2545d3301e396a100401f4537"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10154168
+project-id = 508933
+
+[metadata]
+[metadata.curseforge]
+website = "https://www.curseforge.com/minecraft/mc-mods/distant-horizons"
+wiki = "https://gitlab.com/distant-horizons-team/distant-horizons/-/wikis/1-user-guide/1-frequently-asked-questions/1-general/General"
+issues = "https://gitlab.com/jeseibel/minecraft-lod-mod/-/issues"
+source = "https://gitlab.com/distant-horizons-team/distant-horizons"
+categories = ["utility-qol"]
+added = 2026-12-12T13:32:34.482852954-07:00
+last-updated = 2026-12-09T02:15:22.95Z

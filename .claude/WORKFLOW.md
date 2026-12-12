@@ -15,6 +15,7 @@ root [`WORKFLOW.md`](../WORKFLOW.md) — this file does not duplicate them.
 | `moddata/<mod-slug>/` | Per-mod custom `config/` and `wiki.md` |
 | `harleycolonies-1.20.1-0.1.2/` | Packwiz pack — Forge 1.20.1 |
 | `harleycolonies-1.21.1/` | Packwiz pack — NeoForge 1.21.1 |
+| `client-side-only/tracking-pack/` | Packwiz tracking store for the client-side-only catalogue — never built |
 | `pages/` | Gollum wiki source — covers pack mods **and** other useful mods |
 | `pages/style/` | The Lazybones MineColonies style — a deliverable in its own right, currently a design doc |
 | `server/docker-compose.yml` | itzg server stack (RCON) — an **operated** service, not just config |
@@ -67,6 +68,12 @@ single `--mod <slug>` will do.
 
 Mod pages under `pages/mods/` are **generated** from `moddata/mods.yaml` and
 the per-mod `wiki.md`; edit the source, not the generated page.
+
+`pages/client-side-mods.md` is **generated** too, by `wiki client-side`, from
+the packwiz tracking pack in `client-side-only/tracking-pack/`: packwiz keeps
+its `.pw.toml` files, and `catalogue.yaml`, `header.md` and `footer.md` there
+are kept by hand. That pack is a tracking store only — never built or
+published — and only its text files are tracked; binaries stay ignored.
 
 ## Editing the packs
 

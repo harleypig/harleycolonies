@@ -1,0 +1,13 @@
+name = "Compact Help Command"
+filename = "compacthelpcommand-1.21.1-3.1.jar"
+side = "server"
+
+[download]
+url = "https://cdn.modrinth.com/data/XdiGl7ZL/versions/O6L3UJw7/compacthelpcommand-1.21.1-3.1.jar"
+hash-format = "sha512"
+hash = "bc718054e7c75aa05033b7c9b0e58bbe07eec9c51556acbe3a5381045a2241812c59a40038df9181e4a010d8e8755f1b587a62a660eb42faae0905ba23969fef"
+
+[update]
+[update.modrinth]
+mod-id = "XdiGl7ZL"
+version = "O6L3UJw7"

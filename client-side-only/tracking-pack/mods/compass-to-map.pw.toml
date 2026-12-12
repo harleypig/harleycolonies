@@ -1,0 +1,20 @@
+name = "Compass to Map: JourneyMap & Explorer's Compass & Nature's Compass Addon"
+filename = "compass-to-map-journeymap-2.1.1-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "03a65e518c668e5314e0466359e8f24a8e5fceb1"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9542565
+project-id = 1537959
+
+[metadata]
+[metadata.curseforge]
+website = "https://www.curseforge.com/minecraft/mc-mods/compass-to-map"
+categories = ["map-information", "adventure-rpg"]
+added = 2026-12-12T13:32:36.909734331-07:00
+last-updated = 2026-11-10T14:52:07.647Z

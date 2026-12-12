@@ -1,0 +1,21 @@
+name = "JER Integration"
+filename = "jerintegration-6.5.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "73ed4f23473283946e739e9e5de97dae247f3a97"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 6306205
+project-id = 506948
+
+[metadata]
+[metadata.curseforge]
+website = "https://www.curseforge.com/minecraft/mc-mods/jer-integration"
+source = "https://github.com/Janoeo/JER-Integration"
+categories = ["mc-addons", "map-information"]
+added = 2026-12-12T13:32:38.041635681-07:00
+last-updated = 2025-03-15T08:57:06.597Z

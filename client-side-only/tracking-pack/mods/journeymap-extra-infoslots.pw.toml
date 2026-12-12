@@ -1,0 +1,22 @@
+name = "JourneyMap Extra InfoSlots"
+filename = "journeymap_extra_infoslots-0.0.3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "488a50a60c808dcaeece82e265c9976228041088"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8600184
+project-id = 1448018
+
+[metadata]
+[metadata.curseforge]
+website = "https://www.curseforge.com/minecraft/mc-mods/journeymap-extra-infoslots"
+wiki = "https://github.com/Drehverschluss/JourneyMap_Extra_InfoSlots"
+source = "https://github.com/Drehverschluss/JourneyMap_Extra_InfoSlots"
+categories = ["mc-addons"]
+added = 2026-12-12T13:32:29.341646676-07:00
+last-updated = 2026-08-08T07:43:39.063Z

@@ -1,0 +1,22 @@
+name = "Just Enough Markers (JEM)"
+filename = "jem-neoforge-1.0.0-mc1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "2663f5db8ae3e84f24b8bc10cf9c704212436dc4"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9068483
+project-id = 1348928
+
+[metadata]
+[metadata.curseforge]
+website = "https://www.curseforge.com/minecraft/mc-mods/just-enough-markers"
+wiki = "https://github.com/Diamenty67/Just-Enough-Markers"
+source = "https://github.com/Diamenty67/Just-Enough-Markers"
+categories = ["map-information", "mc-addons", "utility-qol", "kubejs"]
+added = 2026-12-12T13:32:32.128558856-07:00
+last-updated = 2026-10-05T10:48:05.28Z

@@ -1144,3 +1144,15 @@ def wiki_generate(all_pages=False, mod_slug=None, index=False):
     else:
         return generate_wiki(generate=False, mod_slug=None, index=False)
 
+
+
+def wiki_client_side():
+    """Generate the client-side-only catalogue page from the tracking pack."""
+    try:
+        page_path = wiki.generate_client_side_page()
+    except ValueError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+
+    print(f"Generated {page_path}")
+    return 0

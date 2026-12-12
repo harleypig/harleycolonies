@@ -19,6 +19,7 @@ harleycolonies/
 │   └── <mod-slug>/               #   custom config/ and wiki.md
 ├── harleycolonies-1.20.1-0.1.2/  # Packwiz pack — Forge 1.20.1
 ├── harleycolonies-1.21.1/        # Packwiz pack — NeoForge 1.21.1
+├── client-side-only/             # Client-side assets (ignored); tracking-pack/ holds the catalogue
 ├── pages/                        # Wiki (Gollum) — guides, mods, style, …
 ├── server/                       # Server stack (docker-compose, itzg)
 ├── docs/                         # Server/infrastructure documentation
@@ -120,6 +121,16 @@ Note the asymmetry: `modpack remove` removes the **modpack**;
 
 **`--all` is destructive** — it clears `pages/mods/` and removes
 `pages/mods.md` before regenerating. Prefer `--mod` for a single change.
+
+The client-side-only catalogue, `pages/client-side-mods.md`, is generated
+from its own source, the packwiz tracking pack in
+`client-side-only/tracking-pack/` (never built or published; its `README.md`
+says how to add an entry):
+
+```bash
+# Regenerate pages/client-side-mods.md — writes that page and nothing else
+./bin/modpack-manager wiki client-side
+```
 
 ### Mod Data Structure
 

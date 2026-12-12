@@ -1,0 +1,13 @@
+name = "Inventory Sorter"
+filename = "inventorysorter-1.21.1-1.0.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/xo8nwlx4/versions/Uz31qV9J/inventorysorter-1.21.1-1.0.0.jar"
+hash-format = "sha512"
+hash = "ae7bbf1ed3e9bc15566794bb8d1dc8baaefee4f99aa735c484762246fdd1f5ff78e4989e6a3484759fb9bceb69da33aeeed7bb778a4042bd5bb12c065facfd00"
+
+[update]
+[update.modrinth]
+mod-id = "xo8nwlx4"
+version = "Uz31qV9J"
