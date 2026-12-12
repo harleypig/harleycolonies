@@ -39,7 +39,7 @@ touches real repository files. Because it is autouse, every test gets it
 whether or not it asks — meaning a change to that fixture's layout affects
 the entire suite at once.
 
-## Status: green, not yet a required check
+## Status: green, and a required check
 
 The suite passes in full, file by file, and test by test, in any order.
 The `tests` CI job runs on pull requests and on pushes to `master`.
@@ -67,9 +67,8 @@ Two isolation rules the suite depends on:
 
 Consequences to respect:
 
-- **pytest is not yet a required check** on the `master` ruleset. Promoting
-  it is the closing step of the fixture-repair issue, taken once the job is
-  green on `master`.
+- **pytest is a required check** on the `master` ruleset, beside
+  `pre-commit`: a pull request with a failing `tests` job cannot merge.
 - `test_packwiz.py`, `test_sync.py` and `test_toml_updates.py` cover code due
   to be retired with the move to packwiz-native tooling; they go with it.
 

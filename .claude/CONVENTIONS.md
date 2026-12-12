@@ -119,7 +119,7 @@ dimension can be Active for the wiki and Off for the server at the same time.
 | 3 | Type-check | **Off** | `bin/mpmanager/` carries no type annotations; adding them is not currently worth the churn. |
 | 4 | Code smell / complexity | **Off** | Deferred until Python lint (dim 2) lands — `ruff` covers part of it. |
 | 5 | Security | **Planned** | No SAST/SCA yet. `bin/requirements.txt` is unpinned, so there is nothing for SCA to resolve against; pinning is the prerequisite. |
-| 6 | Tests | **Active** | `cd bin && python -m pytest tests/ -q` — green; the CI `tests` job runs it on PRs and `master` pushes. Not yet a required check: promoting it is the closing step of the fixture-repair issue. |
+| 6 | Tests | **Active** | `cd bin && python -m pytest tests/ -q` — green; the CI `tests` job runs it on PRs and `master` pushes. A required check on the `master` ruleset. |
 | 7 | UI/UX & accessibility | **N/A** | No UI. The wiki is Gollum-rendered Markdown. |
 | 8 | End-to-end | **Off** | There *is* a running application — the server plus a pack a player actually loads — so this is not N/A. Nothing exercises that path today; verification is manual. |
 | 9 | Compatibility | **Planned** | Each pack targets a fixed Minecraft/loader pair, but **Lazybones** is meant to run on other people's servers, so it will need a real compatibility story once it is a pack. |
