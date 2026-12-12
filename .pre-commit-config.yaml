@@ -4,9 +4,9 @@
 # once as a prep step, then this one to confirm clean (see qa.md
 # "Fix-then-check discipline").
 #
-# Phase 1 covers universal hygiene, branch protection, and Markdown. Python
-# (ruff) and shell (shellcheck) linting are phase 2 — deliberately deferred so
-# the first adoption does not bury a review under pre-existing findings.
+# Phase 1 covered universal hygiene, branch protection, and Markdown. Phase 2
+# adds shellcheck over the shell scripts (#8 - shellcheck). Python lint (ruff)
+# waits until #13 settles which Python stays.
 #
 # Every hook here is NON-MUTATING. trailing-whitespace and end-of-file-fixer
 # are deliberately absent: they have no check-only mode and always rewrite
@@ -44,3 +44,13 @@ repos:
       # Reads the repo-local .markdownlint.json — a containerized hook cannot
       # see a user-level config, so that file is required, not optional.
       - id: markdownlint-docker
+
+  - repo: https://github.com/koalaman/shellcheck-precommit
+    rev: v0.12.0
+    hooks:
+      # docker_image hook for commit-time/CI parity, like markdownlint above.
+      # Scoped to where scripts live, so a new shell script in bin/ is checked
+      # without an edit here; the hook's own types: [shell] keeps the Python
+      # in bin/ out.
+      - id: shellcheck
+        files: ^(bin/|client-side-only/fixit$)

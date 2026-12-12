@@ -115,7 +115,7 @@ dimension can be Active for the wiki and Off for the server at the same time.
 | # | Dimension | Status | Notes |
 | --- | --- | --- | --- |
 | 1 | Format | **Active** | `pre-commit run --config .pre-commit-config-fix.yaml --all-files` |
-| 2 | Lint | **Partial** | Markdown (markdownlint) and YAML/TOML/JSON syntax are Active. Python (`ruff`) and shell (`shellcheck`) are **Planned** — see the pre-commit phase-2 issue. |
+| 2 | Lint | **Active** | Markdown (markdownlint), YAML/TOML/JSON syntax, and shell (`shellcheck`, over `bin/` and `client-side-only/fixit`) are Active. Python lint (`ruff`) is deferred until #13 settles which Python remains. |
 | 3 | Type-check | **Off** | `bin/mpmanager/` carries no type annotations; adding them is not currently worth the churn. |
 | 4 | Code smell / complexity | **Off** | Deferred until Python lint (dim 2) lands — `ruff` covers part of it. |
 | 5 | Security | **Planned** | No SAST/SCA yet. `bin/requirements.txt` is unpinned, so there is nothing for SCA to resolve against; pinning is the prerequisite. |
